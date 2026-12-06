@@ -3,6 +3,9 @@ name: pr-checks
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [ci/probe]
+  workflow_dispatch:
 
 jobs:
   lint-type-test:
@@ -80,3 +83,4 @@ jobs:
           image-ref: "idea-validator/${{ matrix.service }}:${{ github.sha }}"
           exit-code: "1"
           severity: "CRITICAL"
+
