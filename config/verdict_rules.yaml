@@ -3,8 +3,8 @@ rubric_bundle_version: "r1"
 weights_version: "w1"
 
 thresholds:
-  T_go: 70.0
-  T_no: 50.0
+  T_go: 74.0   # Tuned from 70.0 via Guide Sec 10 (False-GO reduced 3 -> 1, accuracy 85% -> 90%)
+  T_no: 46.0   # Tuned from 50.0 via Guide Sec 10
   floor: 1.5
 
 floor_dimensions:
