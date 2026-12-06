@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import uuid
 from pathlib import Path
 
@@ -10,7 +11,8 @@ import httpx
 
 
 def main() -> None:
-    ui_base = "http://127.0.0.1:5173"
+    ui_base = os.getenv("UI_BASE_URL", "http://127.0.0.1:5173").rstrip("/")
+    agentops_base = os.getenv("AGENTOPS_BASE_URL", "http://127.0.0.1:8113").rstrip("/")
     api = f"{ui_base}/api"
     results: dict = {}
 
@@ -152,10 +154,10 @@ def main() -> None:
 
         # 8. M13 AgenticOps dashboard, trace, replay, drift, and registry
         dash = client.get(f"{api}/dashboard", headers=headers).json()
-        trace_r = client.get(f"http://127.0.0.1:8113/runs/{done1['run_id']}/trace")
-        replay_r = client.post(f"http://127.0.0.1:8113/runs/{done1['run_id']}/replay")
-        drift_r = client.get("http://127.0.0.1:8113/drift")
-        reg_r = client.get("http://127.0.0.1:8113/registry")
+        trace_r = client.get(f"{agentops_base}/runs/{done1['run_id']}/trace")
+        replay_r = client.post(f"{agentops_base}/runs/{done1['run_id']}/replay")
+        drift_r = client.get(f"{agentops_base}/drift")
+        reg_r = client.get(f"{agentops_base}/registry")
         assert trace_r.status_code == 200
         assert replay_r.status_code == 200
         assert drift_r.status_code == 200

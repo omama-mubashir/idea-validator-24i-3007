@@ -1,5 +1,9 @@
 .git
 .github
+tools
+submission
+docs/screenshots
+docs/evidence
 .venv
 venv
 __pycache__

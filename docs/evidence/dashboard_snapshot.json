@@ -1,0 +1,27 @@
+{
+  "total_runs": 12,
+  "total_trace_events": 156,
+  "total_cost_usd": 0.04,
+  "avg_cost_usd": 0.003333,
+  "cache_hit_rate": 0.0,
+  "fallbacks": 0,
+  "blocked_injections": 0,
+  "approvals": 2,
+  "avg_latency_ms_by_agent": {
+    "competition_scorer": 0.11,
+    "critic_guardrails": 0.72,
+    "demand_pain_scorer": 1.37,
+    "differentiation_scorer": 0.14,
+    "feasibility_scorer": 0.13,
+    "gap_analyst": 762.52,
+    "ideator": 2.3,
+    "kb": 286.5,
+    "learning_scorer": 0.16,
+    "niche_analyst": 3.46,
+    "orchestrator": 1862.89,
+    "risk_scorer": 0.06,
+    "skeptic": 0.97,
+    "validation_scorers": 345.06,
+    "verdict_engine": 32.66
+  }
+}
