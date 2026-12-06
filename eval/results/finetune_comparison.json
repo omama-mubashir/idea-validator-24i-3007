@@ -1,0 +1,39 @@
+[
+  {
+    "model": "naive-midpoint-baseline (executed)",
+    "status": "EXECUTED",
+    "n_examples": 72,
+    "mae": 1.528,
+    "within_1pt_share": 0.417,
+    "valid_json_rate": 1.0,
+    "real_evidence_id_share": 1.0,
+    "avg_latency_ms": 0.001,
+    "cost_per_score_usd": 0.0
+  },
+  {
+    "model": "m10-calibrated-fallback@v1 (executed)",
+    "status": "EXECUTED",
+    "n_examples": 72,
+    "mae": 1.193,
+    "within_1pt_share": 0.528,
+    "valid_json_rate": 1.0,
+    "real_evidence_id_share": 1.0,
+    "avg_latency_ms": 0.02,
+    "cost_per_score_usd": 0.0
+  },
+  {
+    "model": "base-qwen2.5-1.5b",
+    "status": "NOT_RUN: requires local llama.cpp/Ollama server (M10_LOCAL_LLM_URL)",
+    "n_examples": 72
+  },
+  {
+    "model": "finetuned-lora-qwen2.5-1.5b",
+    "status": "NOT_RUN: requires Colab T4 GPU LoRA training (see docs/MANUAL_STEPS.md)",
+    "n_examples": 72
+  },
+  {
+    "model": "hosted-llm (gpt-4o-mini)",
+    "status": "NOT_RUN: requires LLM_API_KEY env var",
+    "n_examples": 72
+  }
+]

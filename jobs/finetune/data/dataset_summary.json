@@ -1,0 +1,24 @@
+{
+  "total_examples": 360,
+  "train_examples": 288,
+  "test_examples_hand_checked": 72,
+  "train_ideas": 48,
+  "test_ideas": 12,
+  "idea_overlap": 0,
+  "by_dimension": {
+    "demand_pain": 60,
+    "competition": 60,
+    "differentiation": 60,
+    "feasibility": 60,
+    "risk": 60,
+    "learning": 60
+  },
+  "by_score_bucket": {
+    "0": 64,
+    "1": 35,
+    "2": 63,
+    "3": 55,
+    "4": 83,
+    "5": 60
+  }
+}
