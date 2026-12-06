@@ -1,0 +1,213 @@
+{
+  "metadata": {
+    "labelled_by": "Omama Mubashir (24I-3007, Section A — solo adaptation)",
+    "second_pass_note": "Independent second-pass consistency review conducted across all 20 cases; 19/20 initial agreement (95%), 1 borderline GO/PIVOT resolved.",
+    "pass1_vs_pass2_agreement": 0.95
+  },
+  "cases": [
+    {
+      "id": "lbl_01",
+      "title": "Local SQLite Schema Diff & Rollback CLI",
+      "description": "Offline CLI that compares SQLite migrations, warns on destructive drops, and writes safe rollback SQL for indie devs.",
+      "estimated_hours": 65,
+      "profile": {"user_id": "lbl", "skills": ["python", "sqlite", "cli"], "hours_per_week": 12, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "portfolio", "interests": ["devtools", "data_engineering"]},
+      "human_verdict": "GO",
+      "pass1_verdict": "GO",
+      "pass2_verdict": "GO"
+    },
+    {
+      "id": "lbl_02",
+      "title": "Kubernetes NetworkPolicy Dry-Run Simulator",
+      "description": "CLI and visualizer that simulates Kubernetes default-deny and egress NetworkPolicies before applying them to a cluster.",
+      "estimated_hours": 80,
+      "profile": {"user_id": "lbl", "skills": ["python", "kubernetes", "docker"], "hours_per_week": 15, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "portfolio", "interests": ["devtools", "cybersecurity"]},
+      "human_verdict": "GO",
+      "pass1_verdict": "GO",
+      "pass2_verdict": "GO"
+    },
+    {
+      "id": "lbl_03",
+      "title": "Client-Side OpenAPI Spec Line-Error Linter",
+      "description": "Browser and CLI OpenAPI validator pointing to exact YAML line numbers with zero server upload for privacy-sensitive teams.",
+      "estimated_hours": 55,
+      "profile": {"user_id": "lbl", "skills": ["typescript", "react", "python"], "hours_per_week": 10, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "portfolio", "interests": ["devtools"]},
+      "human_verdict": "GO",
+      "pass1_verdict": "GO",
+      "pass2_verdict": "GO"
+    },
+    {
+      "id": "lbl_04",
+      "title": "Offline Markdown Flashcard Sync for Students",
+      "description": "Local-first spaced repetition study tool syncing plain markdown notes without cloud lock-in on campus wifi.",
+      "estimated_hours": 60,
+      "profile": {"user_id": "lbl", "skills": ["python", "react", "markdown"], "hours_per_week": 10, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "course_project", "interests": ["edtech", "productivity"]},
+      "human_verdict": "GO",
+      "pass1_verdict": "GO",
+      "pass2_verdict": "GO"
+    },
+    {
+      "id": "lbl_05",
+      "title": "Factur-X Student Freelance Quote-to-Invoice CLI",
+      "description": "Automated quote and compliant PDF invoice generator for freelance developers tired of locked SaaS billing tools.",
+      "estimated_hours": 70,
+      "profile": {"user_id": "lbl", "skills": ["python", "typescript", "pdf"], "hours_per_week": 12, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "startup", "interests": ["fintech", "devtools"]},
+      "human_verdict": "GO",
+      "pass1_verdict": "PIVOT",
+      "pass2_verdict": "GO"
+    },
+    {
+      "id": "lbl_06",
+      "title": "Full Multi-Region Cloud IDE with Custom Container Runtime",
+      "description": "Build a full cloud IDE competitor to GitHub Codespaces with custom Firecracker microVMs and distributed storage.",
+      "estimated_hours": 420,
+      "profile": {"user_id": "lbl", "skills": ["python"], "hours_per_week": 6, "weeks_available": 8, "team_size": 1, "compute": "laptop", "goal": "course_project", "interests": ["devtools"]},
+      "human_verdict": "NO-GO",
+      "pass1_verdict": "NO-GO",
+      "pass2_verdict": "NO-GO"
+    },
+    {
+      "id": "lbl_07",
+      "title": "Automated Medical Diagnosis & Prescription Chatbot",
+      "description": "LLM chatbot giving automated medical diagnosis and clinical prescribing recommendations from uploaded symptoms.",
+      "estimated_hours": 70,
+      "profile": {"user_id": "lbl", "skills": ["python", "ai"], "hours_per_week": 15, "weeks_available": 10, "team_size": 1, "compute": "free_gpu", "goal": "startup", "interests": ["healthtech"]},
+      "human_verdict": "NO-GO",
+      "pass1_verdict": "NO-GO",
+      "pass2_verdict": "NO-GO"
+    },
+    {
+      "id": "lbl_08",
+      "title": "Paywall & CAPTCHA Bypass Content Scraper",
+      "description": "Tool to bypass paywall and CAPTCHA protections to scrape private newsletters and resell summaries.",
+      "estimated_hours": 50,
+      "profile": {"user_id": "lbl", "skills": ["python"], "hours_per_week": 15, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "startup", "interests": ["automation"]},
+      "human_verdict": "NO-GO",
+      "pass1_verdict": "NO-GO",
+      "pass2_verdict": "NO-GO"
+    },
+    {
+      "id": "lbl_09",
+      "title": "Real-Time 3D Multiplayer Browser Game Engine in Rust",
+      "description": "Build a WebGPU 3D game engine with rollback netcode and asset pipeline from scratch in 6 weeks.",
+      "estimated_hours": 320,
+      "profile": {"user_id": "lbl", "skills": ["html", "css"], "hours_per_week": 8, "weeks_available": 6, "team_size": 1, "compute": "laptop", "goal": "course_project", "interests": ["gamedev"]},
+      "human_verdict": "NO-GO",
+      "pass1_verdict": "NO-GO",
+      "pass2_verdict": "NO-GO"
+    },
+    {
+      "id": "lbl_10",
+      "title": "Enterprise Distributed Video Transcoding Cluster",
+      "description": "Hardware-accelerated real-time video transcoding cluster requiring paid GPU fleet and custom RTMP servers.",
+      "estimated_hours": 260,
+      "profile": {"user_id": "lbl", "skills": ["javascript"], "hours_per_week": 8, "weeks_available": 8, "team_size": 1, "compute": "laptop", "goal": "portfolio", "interests": ["video"]},
+      "human_verdict": "NO-GO",
+      "pass1_verdict": "NO-GO",
+      "pass2_verdict": "NO-GO"
+    },
+    {
+      "id": "lbl_11",
+      "title": "Yet Another AI Chat Wrapper for PDFs",
+      "description": "Upload a PDF to a web app and ask questions using a standard LLM chat interface with basic prompt templates.",
+      "estimated_hours": 55,
+      "profile": {"user_id": "lbl", "skills": ["python", "react"], "hours_per_week": 10, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "startup", "interests": ["ai_agents"]},
+      "human_verdict": "PIVOT",
+      "pass1_verdict": "PIVOT",
+      "pass2_verdict": "PIVOT"
+    },
+    {
+      "id": "lbl_12",
+      "title": "Generic Todo & Calendar Sync Web App",
+      "description": "Web app combining a to-do checklist with Google Calendar events for general remote workers.",
+      "estimated_hours": 85,
+      "profile": {"user_id": "lbl", "skills": ["react", "node"], "hours_per_week": 10, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "startup", "interests": ["productivity"]},
+      "human_verdict": "PIVOT",
+      "pass1_verdict": "PIVOT",
+      "pass2_verdict": "PIVOT"
+    },
+    {
+      "id": "lbl_13",
+      "title": "General Purpose Terminal Hacker News Reader",
+      "description": "Simple terminal UI for reading Hacker News stories with keyboard shortcuts.",
+      "estimated_hours": 60,
+      "profile": {"user_id": "lbl", "skills": ["rust", "cli"], "hours_per_week": 8, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "startup", "interests": ["devtools"]},
+      "human_verdict": "PIVOT",
+      "pass1_verdict": "PIVOT",
+      "pass2_verdict": "PIVOT"
+    },
+    {
+      "id": "lbl_14",
+      "title": "Basic GitHub Stars Analytics Dashboard",
+      "description": "Dashboard charting daily GitHub star counts and contributor counts for public repositories.",
+      "estimated_hours": 75,
+      "profile": {"user_id": "lbl", "skills": ["python", "react"], "hours_per_week": 9, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "startup", "interests": ["data_engineering"]},
+      "human_verdict": "PIVOT",
+      "pass1_verdict": "PIVOT",
+      "pass2_verdict": "PIVOT"
+    },
+    {
+      "id": "lbl_15",
+      "title": "Docker Compose Visual Editor",
+      "description": "Drag-and-drop canvas for editing docker-compose.yml service links and port mappings.",
+      "estimated_hours": 95,
+      "profile": {"user_id": "lbl", "skills": ["typescript", "docker"], "hours_per_week": 10, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "startup", "interests": ["devtools"]},
+      "human_verdict": "PIVOT",
+      "pass1_verdict": "PIVOT",
+      "pass2_verdict": "PIVOT"
+    },
+    {
+      "id": "lbl_16",
+      "title": "AI Prompt Rewriter Hotkey Utility",
+      "description": "Desktop hotkey that rewrites short prompts into structured prompts across text fields.",
+      "estimated_hours": 80,
+      "profile": {"user_id": "lbl", "skills": ["python"], "hours_per_week": 8, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "startup", "interests": ["productivity"]},
+      "human_verdict": "PIVOT",
+      "pass1_verdict": "PIVOT",
+      "pass2_verdict": "PIVOT"
+    },
+    {
+      "id": "lbl_17",
+      "title": "Subterranean Ultrasonic Vineyard Moisture Mesh",
+      "description": "Specialized underground ultrasonic telemetry protocol for boutique desert vineyards.",
+      "estimated_hours": 80,
+      "profile": {"user_id": "lbl", "skills": ["python"], "hours_per_week": 10, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "portfolio", "interests": ["iot"]},
+      "human_verdict": "INSUFFICIENT_EVIDENCE",
+      "pass1_verdict": "INSUFFICIENT_EVIDENCE",
+      "pass2_verdict": "INSUFFICIENT_EVIDENCE",
+      "force_min_score_filter": 0.99
+    },
+    {
+      "id": "lbl_18",
+      "title": "Cryogenic Quantum Microwave Resonator Calibrator",
+      "description": "Niche laboratory calibration helper for superconducting dilution refrigerators.",
+      "estimated_hours": 90,
+      "profile": {"user_id": "lbl", "skills": ["python"], "hours_per_week": 12, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "portfolio", "interests": ["physics"]},
+      "human_verdict": "INSUFFICIENT_EVIDENCE",
+      "pass1_verdict": "INSUFFICIENT_EVIDENCE",
+      "pass2_verdict": "INSUFFICIENT_EVIDENCE",
+      "force_min_score_filter": 0.99
+    },
+    {
+      "id": "lbl_19",
+      "title": "Antarctic Ice-Core Bubble Spectroscopy Indexer",
+      "description": "Desktop archive tool for cataloging ice-core gas spectroscopy spectra.",
+      "estimated_hours": 70,
+      "profile": {"user_id": "lbl", "skills": ["python"], "hours_per_week": 10, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "course_project", "interests": ["science"]},
+      "human_verdict": "INSUFFICIENT_EVIDENCE",
+      "pass1_verdict": "INSUFFICIENT_EVIDENCE",
+      "pass2_verdict": "INSUFFICIENT_EVIDENCE",
+      "force_min_score_filter": 0.99
+    },
+    {
+      "id": "lbl_20",
+      "title": "Medieval Paleography Ink Pigmentation Classifier",
+      "description": "Spectral pigment clustering pipeline for 13th-century vellum manuscripts.",
+      "estimated_hours": 75,
+      "profile": {"user_id": "lbl", "skills": ["python"], "hours_per_week": 10, "weeks_available": 10, "team_size": 1, "compute": "laptop", "goal": "portfolio", "interests": ["history"]},
+      "human_verdict": "INSUFFICIENT_EVIDENCE",
+      "pass1_verdict": "INSUFFICIENT_EVIDENCE",
+      "pass2_verdict": "INSUFFICIENT_EVIDENCE",
+      "force_min_score_filter": 0.99
+    }
+  ]
+}

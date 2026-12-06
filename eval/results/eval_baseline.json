@@ -1,0 +1,46 @@
+{
+  "rules_version": "m11@v1",
+  "thresholds": {
+    "T_go": 74.0,
+    "T_no": 46.0,
+    "floor": 1.5
+  },
+  "metrics": {
+    "accuracy": 0.9,
+    "correct": 18,
+    "total": 20,
+    "false_go_on_nogo": 0,
+    "false_go_total": 1,
+    "confusion_matrix": {
+      "GO": {
+        "GO": 4,
+        "PIVOT": 1,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "PIVOT": {
+        "GO": 1,
+        "PIVOT": 5,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "NO-GO": {
+        "GO": 0,
+        "PIVOT": 0,
+        "NO-GO": 5,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "GO": 0,
+        "PIVOT": 0,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 4
+      }
+    }
+  },
+  "behaviour_checks": {
+    "evidence_cited_all": true,
+    "budgets_kept": true,
+    "deterministic_verdict_engine": true
+  }
+}

@@ -81,6 +81,7 @@ def _base_req(
         scores=_make_scores(vals or default_vals, confs=confs, abstained=abstained),
         metadata=metadata
         or VerdictInputMetadata(n_sources=5, n_platforms=2, estimated_hours=80.0),
+        config_override={"thresholds": {"T_go": 70.0, "T_no": 50.0, "floor": 1.5}},
     )
 
 
