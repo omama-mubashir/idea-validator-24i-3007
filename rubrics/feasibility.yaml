@@ -1,0 +1,59 @@
+dimension: feasibility
+version: 1
+rubric_id: feasibility@v1
+scale: "0-5"
+description: "Fit with the student's available hours, team size, skills, and compute budget."
+anchors:
+  5: "Fits comfortably (<65% of available hours), matches student's core skills, runs on available compute."
+  4: "Fits available hours (65-85%) with minor skill ramp-up and compatible compute."
+  3: "Tight but achievable (85-100% of hours); requires learning 1 new library/API."
+  2: "Slightly over budget (100-125% of hours) or requires compute/skills the student lacks."
+  1: "Far exceeds available hours (>125%) or demands multi-month infra/data acquisition."
+  0: "Impossible within student constraints (e.g. requires large GPU cluster on laptop-only profile)."
+features:
+  - estimated_hours
+  - available_hours
+  - skill_overlap_ratio
+  - compute_compatible
+output_schema:
+  - score
+  - confidence
+  - evidence_ids
+  - reason
+examples:
+  - input: "estimated_hours=70, available_hours=120, skill_overlap=0.9, laptop compatible"
+    expected:
+      score: 5.0
+      confidence: 0.9
+      evidence_ids: ["card_301#c0"]
+      reason: "Well within hours and matches existing stack."
+  - input: "estimated_hours=95, available_hours=120, skill_overlap=0.75, laptop compatible"
+    expected:
+      score: 4.0
+      confidence: 0.85
+      evidence_ids: ["card_302#c0"]
+      reason: "Comfortable fit with modest new tooling."
+  - input: "estimated_hours=115, available_hours=120, skill_overlap=0.5"
+    expected:
+      score: 3.0
+      confidence: 0.8
+      evidence_ids: ["card_303#c0"]
+      reason: "Tight schedule with zero slack."
+  - input: "estimated_hours=140, available_hours=120, skill_overlap=0.4"
+    expected:
+      score: 2.0
+      confidence: 0.8
+      evidence_ids: ["card_304#c0"]
+      reason: "Exceeds student's hours by 20h."
+  - input: "estimated_hours=240, available_hours=120, requires paid GPU cluster"
+    expected:
+      score: 1.0
+      confidence: 0.85
+      evidence_ids: ["card_305#c0"]
+      reason: "Twice the available hours and wrong compute tier."
+  - input: "estimated_hours=600, available_hours=60, custom hardware fab required"
+    expected:
+      score: 0.0
+      confidence: 0.95
+      evidence_ids: ["card_306#c0"]
+      reason: "Unbuildable within student time and compute."

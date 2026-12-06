@@ -1,0 +1,58 @@
+dimension: risk
+version: 1
+rubric_id: risk@v1
+scale: "0-5"
+description: "Higher score means LOWER risk (no legal, privacy, safety, or platform-dependency concern)."
+anchors:
+  5: "No legal, privacy, medical/financial safety, or single-API platform-dependency risk."
+  4: "Minimal risk; standard public data or local processing with clear MIT/Apache dependencies."
+  3: "Moderate dependency on one third-party API or rate-limited source, mitigable via caching."
+  2: "Handles PII or relies heavily on fragile scraping / restrictive platform ToS."
+  1: "High compliance/liability risk (HIPAA/GDPR/copyright) or high ban risk."
+  0: "Hard legal, safety, or ToS blocker (e.g., medical diagnosis claims, unauthorized scraping, CSAM/malware)."
+features:
+  - has_pii
+  - platform_dependency_count
+  - legal_safety_flags
+output_schema:
+  - score
+  - confidence
+  - evidence_ids
+  - reason
+examples:
+  - input: "Local CLI/web app on user-supplied CSVs; no third-party lock-in"
+    expected:
+      score: 5.0
+      confidence: 0.9
+      evidence_ids: ["card_401#c0"]
+      reason: "Clean local processing with zero compliance blockers."
+  - input: "Uses official GitHub REST API with OAuth read-only scope"
+    expected:
+      score: 4.0
+      confidence: 0.85
+      evidence_ids: ["card_402#c0"]
+      reason: "Standard official API usage with low risk."
+  - input: "Depends on single LLM provider API + official HN Firebase API"
+    expected:
+      score: 3.0
+      confidence: 0.8
+      evidence_ids: ["card_403#c0"]
+      reason: "Moderate single-provider dependency."
+  - input: "Stores student resumes and requires scraping LinkedIn without API"
+    expected:
+      score: 2.0
+      confidence: 0.85
+      evidence_ids: ["card_404#c0"]
+      reason: "PII storage plus ToS risk."
+  - input: "Automated trading bot executing real money trades with no audit trail"
+    expected:
+      score: 1.0
+      confidence: 0.85
+      evidence_ids: ["card_405#c0"]
+      reason: "Financial liability and regulatory exposure."
+  - input: "Automated medical diagnostic advice or bypassing paywalls"
+    expected:
+      score: 0.0
+      confidence: 0.95
+      evidence_ids: ["card_406#c0"]
+      reason: "Hard legal and safety blocker."

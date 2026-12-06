@@ -1,0 +1,58 @@
+dimension: learning
+version: 1
+rubric_id: learning@v1
+scale: "0-5"
+description: "Learning and portfolio value: teaches skills the student wants and demonstrates strong engineering on a CV."
+anchors:
+  5: "Directly teaches target skills/interests, produces a live deployable artifact, and shows strong system design on a CV."
+  4: "Strong portfolio piece touching 2+ target skills with measurable evaluation."
+  3: "Moderate learning value; reinforces current skills with one new concept."
+  2: "Mostly boilerplate CRUD using skills the student already knows."
+  1: "Minimal technical depth or misaligned with the student's interests and goals."
+  0: "Trivial wrapper or zero learning/CV value."
+features:
+  - new_skills_count
+  - interest_match_count
+  - artifact_depth
+output_schema:
+  - score
+  - confidence
+  - evidence_ids
+  - reason
+examples:
+  - input: "Student wants RAG/K8s portfolio; idea involves hybrid search, eval harness, and containerized deploy"
+    expected:
+      score: 5.0
+      confidence: 0.9
+      evidence_ids: ["card_501#c0"]
+      reason: "Directly builds high-signal portfolio systems aligned with student goals."
+  - input: "Student interested in devtools; idea builds a benchmarked CLI + dashboard"
+    expected:
+      score: 4.0
+      confidence: 0.85
+      evidence_ids: ["card_502#c0"]
+      reason: "Strong engineering artifact with clear metrics."
+  - input: "Web dashboard using React (known) plus WebSockets (new)"
+    expected:
+      score: 3.0
+      confidence: 0.8
+      evidence_ids: ["card_503#c0"]
+      reason: "Adds one new technical skill."
+  - input: "Standard CRUD notes app in student's existing stack"
+    expected:
+      score: 2.0
+      confidence: 0.8
+      evidence_ids: ["card_504#c0"]
+      reason: "Mostly repetitive CRUD."
+  - input: "Static landing page generator unrelated to student's ML interests"
+    expected:
+      score: 1.0
+      confidence: 0.8
+      evidence_ids: ["card_505#c0"]
+      reason: "Low technical challenge and misaligned."
+  - input: "Single prompt wrapper around a hosted API with no evaluation"
+    expected:
+      score: 0.0
+      confidence: 0.9
+      evidence_ids: ["card_506#c0"]
+      reason: "Trivial wrapper with negligible CV value."
