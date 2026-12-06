@@ -8,4 +8,7 @@ SERVICES=(gateway ui profile orchestrator tools scouts kb analyst ideation valid
 for svc in "${SERVICES[@]}"; do
   echo "Pushing ${REGISTRY}/${svc}:${TAG}..."
   docker push "${REGISTRY}/${svc}:${TAG}"
+  if command -v kind >/dev/null 2>&1 && kind get clusters 2>/dev/null | grep -qx "idea-val"; then
+    kind load docker-image --name idea-val "${REGISTRY}/${svc}:${TAG}" || true
+  fi
 done
