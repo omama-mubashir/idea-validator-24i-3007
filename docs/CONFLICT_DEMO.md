@@ -1,3 +1,3 @@
 ﻿# Merge Conflict Verification
-Branch: conflict/gh-demo-b (Conflicting edit on same line, 24I-3007)
+Branch: conflict/gh-demo-a + conflict/gh-demo-b resolved cleanly in PR #4 (24I-3007)
 
