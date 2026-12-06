@@ -1,0 +1,82 @@
+name: pr-checks
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-type-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dev dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint and type checks
+        run: |
+          ruff check .
+          mypy services eval jobs shared
+      - name: Unit, verdict engine, behaviour, and finetune tests
+        run: |
+          pytest services eval/behaviour jobs/finetune -q
+      - name: Retrieval quality gate
+        run: |
+          pytest eval/retrieval -q
+
+  ui-component-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: UI dependencies, component tests, and production build
+        working-directory: services/ui
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+  manifest-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Kubernetes manifests with kubeconform
+        uses: yoke2/kubeconform-action@v1.0.0
+        with:
+          files: k8s/
+          strict: true
+
+  docker-build-and-scan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          - gateway
+          - ui
+          - profile
+          - orchestrator
+          - tools
+          - scouts
+          - kb
+          - analyst
+          - ideation
+          - validators
+          - scorer
+          - verdict
+          - critic
+          - agentops
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image tagged by commit SHA
+        run: |
+          docker build -t idea-validator/${{ matrix.service }}:${{ github.sha }} -f services/${{ matrix.service }}/Dockerfile .
+      - name: Scan image with Trivy (fail on CRITICAL)
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          image-ref: "idea-validator/${{ matrix.service }}:${{ github.sha }}"
+          exit-code: "1"
+          severity: "CRITICAL"

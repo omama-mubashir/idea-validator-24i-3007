@@ -1,0 +1,291 @@
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ideaval}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme_local_dev_only}
+      POSTGRES_DB: ${POSTGRES_DB:-ideaval}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ideaval}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333'"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  profile:
+    build:
+      context: .
+      dockerfile: services/profile/Dockerfile
+    image: idea-validator/profile:v1.0.0
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ideaval}:${POSTGRES_PASSWORD:-changeme_local_dev_only}@postgres:5432/${POSTGRES_DB:-ideaval}
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: ${JWT_SECRET:-changeme_jwt_secret_at_least_32_chars_long}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  tools:
+    build:
+      context: .
+      dockerfile: services/tools/Dockerfile
+    image: idea-validator/tools:v1.0.0
+    environment:
+      AGENTOPS_URL: http://agentops:8000
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      USER_AGENT: ${USER_AGENT:-FAST-CS4032-IdeaValidator/1.0}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  scouts:
+    build:
+      context: .
+      dockerfile: services/scouts/Dockerfile
+    image: idea-validator/scouts:v1.0.0
+    environment:
+      TOOLS_URL: http://tools:8000
+      AGENTOPS_URL: http://agentops:8000
+    depends_on:
+      - tools
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  kb:
+    build:
+      context: .
+      dockerfile: services/kb/Dockerfile
+    image: idea-validator/kb:v1.0.0
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      AGENTOPS_URL: http://agentops:8000
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  analyst:
+    build:
+      context: .
+      dockerfile: services/analyst/Dockerfile
+    image: idea-validator/analyst:v1.0.0
+    environment:
+      KB_URL: http://kb:8000
+      AGENTOPS_URL: http://agentops:8000
+    depends_on:
+      - kb
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  ideation:
+    build:
+      context: .
+      dockerfile: services/ideation/Dockerfile
+    image: idea-validator/ideation:v1.0.0
+    environment:
+      KB_URL: http://kb:8000
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_API_BASE: ${LLM_API_BASE:-https://api.openai.com/v1}
+      LLM_HOSTED_MODEL: ${LLM_HOSTED_MODEL:-gpt-4o-mini}
+      AGENTOPS_URL: http://agentops:8000
+    depends_on:
+      - kb
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  scorer:
+    build:
+      context: .
+      dockerfile: services/scorer/Dockerfile
+    image: idea-validator/scorer:v1.0.0
+    environment:
+      SCORER_BACKEND: ${SCORER_BACKEND:-fallback}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_API_BASE: ${LLM_API_BASE:-https://api.openai.com/v1}
+      LLM_HOSTED_MODEL: ${LLM_HOSTED_MODEL:-gpt-4o-mini}
+      AGENTOPS_URL: http://agentops:8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  validators:
+    build:
+      context: .
+      dockerfile: services/validators/Dockerfile
+    image: idea-validator/validators:v1.0.0
+    environment:
+      SCORER_URL: http://scorer:8000
+      AGENTOPS_URL: http://agentops:8000
+    depends_on:
+      - scorer
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  verdict:
+    build:
+      context: .
+      dockerfile: services/verdict/Dockerfile
+    image: idea-validator/verdict:v1.0.0
+    environment:
+      AGENTOPS_URL: http://agentops:8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  critic:
+    build:
+      context: .
+      dockerfile: services/critic/Dockerfile
+    image: idea-validator/critic:v1.0.0
+    environment:
+      AGENTOPS_URL: http://agentops:8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  agentops:
+    build:
+      context: .
+      dockerfile: services/agentops/Dockerfile
+    image: idea-validator/agentops:v1.0.0
+    environment:
+      KB_URL: http://kb:8000
+      TRACES_DIR: /app/traces
+    ports:
+      - "8013:8000"
+    volumes:
+      - ./traces:/app/traces
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  orchestrator:
+    build:
+      context: .
+      dockerfile: services/orchestrator/Dockerfile
+    image: idea-validator/orchestrator:v1.0.0
+    environment:
+      PROFILE_SERVICE_URL: http://profile:8000
+      KB_URL: http://kb:8000
+      SCOUTS_URL: http://scouts:8000
+      ANALYST_URL: http://analyst:8000
+      IDEATION_URL: http://ideation:8000
+      VALIDATORS_URL: http://validators:8000
+      VERDICT_URL: http://verdict:8000
+      CRITIC_URL: http://critic:8000
+      AGENTOPS_URL: http://agentops:8000
+    depends_on:
+      - profile
+      - kb
+      - analyst
+      - ideation
+      - validators
+      - verdict
+      - critic
+      - agentops
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  gateway:
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
+    image: idea-validator/gateway:v1.0.0
+    environment:
+      PROFILE_SERVICE_URL: http://profile:8000
+      ORCHESTRATOR_URL: http://orchestrator:8000
+      ANALYST_URL: http://analyst:8000
+      AGENTOPS_URL: http://agentops:8000
+      JWT_SECRET: ${JWT_SECRET:-changeme_jwt_secret_at_least_32_chars_long}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - profile
+      - orchestrator
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  ui:
+    build:
+      context: .
+      dockerfile: services/ui/Dockerfile
+    image: idea-validator/ui:v1.0.0
+    environment:
+      API_BASE_URL: ${API_BASE_URL:-/api}
+    ports:
+      - "8080:8080"
+    depends_on:
+      - gateway
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ready || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pg_data:
+  qdrant_data:
