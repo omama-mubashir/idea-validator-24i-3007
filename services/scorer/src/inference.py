@@ -186,7 +186,7 @@ async def _call_openai_compat(
     headers = {"Content-Type": "application/json"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
-    async with httpx.AsyncClient(timeout=20.0) as client:
+    async with httpx.AsyncClient(timeout=float(os.getenv("M10_LLM_TIMEOUT_S", "60.0"))) as client:
         r = await client.post(
             f"{endpoint.rstrip('/')}/chat/completions",
             headers=headers,

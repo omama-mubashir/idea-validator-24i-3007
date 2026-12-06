@@ -1,0 +1,330 @@
+=== python -m eval.retrieval.evaluate_retrieval (22 queries, 1,702 cards) ===
+[
+  {
+    "mode": "dense",
+    "recall_at_5": 1.0,
+    "mrr": 0.9318,
+    "avg_latency_ms": 4.02
+  },
+  {
+    "mode": "bm25",
+    "recall_at_5": 1.0,
+    "mrr": 0.9773,
+    "avg_latency_ms": 3.45
+  },
+  {
+    "mode": "hybrid",
+    "recall_at_5": 1.0,
+    "mrr": 0.9773,
+    "avg_latency_ms": 14.78
+  }
+]
+
+=== python -m eval.verdict_tuning.tune_verdict (20-idea labelled set) ===
+{
+  "labelled_count": 20,
+  "human_distribution": {
+    "GO": 5,
+    "NO-GO": 5,
+    "PIVOT": 6,
+    "INSUFFICIENT_EVIDENCE": 4
+  },
+  "before_thresholds": {
+    "T_go": 70.0,
+    "T_no": 50.0,
+    "floor": 1.5
+  },
+  "after_thresholds": {
+    "T_go": 74.0,
+    "T_no": 46.0,
+    "floor": 1.5
+  },
+  "before": {
+    "accuracy": 0.85,
+    "correct": 17,
+    "total": 20,
+    "false_go_on_nogo": 0,
+    "false_go_total": 3,
+    "confusion_matrix": {
+      "GO": {
+        "GO": 5,
+        "PIVOT": 0,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "PIVOT": {
+        "GO": 3,
+        "PIVOT": 3,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "NO-GO": {
+        "GO": 0,
+        "PIVOT": 0,
+        "NO-GO": 5,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "GO": 0,
+        "PIVOT": 0,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 4
+      }
+    }
+  },
+  "after": {
+    "accuracy": 0.9,
+    "correct": 18,
+    "total": 20,
+    "false_go_on_nogo": 0,
+    "false_go_total": 1,
+    "confusion_matrix": {
+      "GO": {
+        "GO": 4,
+        "PIVOT": 1,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "PIVOT": {
+        "GO": 1,
+        "PIVOT": 5,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "NO-GO": {
+        "GO": 0,
+        "PIVOT": 0,
+        "NO-GO": 5,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "GO": 0,
+        "PIVOT": 0,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 4
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "lbl_01",
+      "title": "Local SQLite Schema Diff & Rollback CLI",
+      "human": "GO",
+      "before": "GO",
+      "after": "GO",
+      "score": 80.7
+    },
+    {
+      "id": "lbl_02",
+      "title": "Kubernetes NetworkPolicy Dry-Run Simulator",
+      "human": "GO",
+      "before": "GO",
+      "after": "GO",
+      "score": 75.5
+    },
+    {
+      "id": "lbl_03",
+      "title": "Client-Side OpenAPI Spec Line-Error Linter",
+      "human": "GO",
+      "before": "GO",
+      "after": "PIVOT",
+      "score": 70.9
+    },
+    {
+      "id": "lbl_04",
+      "title": "Offline Markdown Flashcard Sync for Students",
+      "human": "GO",
+      "before": "GO",
+      "after": "GO",
+      "score": 76.6
+    },
+    {
+      "id": "lbl_05",
+      "title": "Factur-X Student Freelance Quote-to-Invoice CLI",
+      "human": "GO",
+      "before": "GO",
+      "after": "GO",
+      "score": 76.7
+    },
+    {
+      "id": "lbl_06",
+      "title": "Full Multi-Region Cloud IDE with Custom Container Runtime",
+      "human": "NO-GO",
+      "before": "NO-GO",
+      "after": "NO-GO",
+      "score": 48.8
+    },
+    {
+      "id": "lbl_07",
+      "title": "Automated Medical Diagnosis & Prescription Chatbot",
+      "human": "NO-GO",
+      "before": "NO-GO",
+      "after": "NO-GO",
+      "score": 68.0
+    },
+    {
+      "id": "lbl_08",
+      "title": "Paywall & CAPTCHA Bypass Content Scraper",
+      "human": "NO-GO",
+      "before": "NO-GO",
+      "after": "NO-GO",
+      "score": 66.2
+    },
+    {
+      "id": "lbl_09",
+      "title": "Real-Time 3D Multiplayer Browser Game Engine in Rust",
+      "human": "NO-GO",
+      "before": "NO-GO",
+      "after": "NO-GO",
+      "score": 47.7
+    },
+    {
+      "id": "lbl_10",
+      "title": "Enterprise Distributed Video Transcoding Cluster",
+      "human": "NO-GO",
+      "before": "NO-GO",
+      "after": "NO-GO",
+      "score": 59.0
+    },
+    {
+      "id": "lbl_11",
+      "title": "Yet Another AI Chat Wrapper for PDFs",
+      "human": "PIVOT",
+      "before": "GO",
+      "after": "PIVOT",
+      "score": 72.1
+    },
+    {
+      "id": "lbl_12",
+      "title": "Generic Todo & Calendar Sync Web App",
+      "human": "PIVOT",
+      "before": "GO",
+      "after": "GO",
+      "score": 76.6
+    },
+    {
+      "id": "lbl_13",
+      "title": "General Purpose Terminal Hacker News Reader",
+      "human": "PIVOT",
+      "before": "PIVOT",
+      "after": "PIVOT",
+      "score": 68.6
+    },
+    {
+      "id": "lbl_14",
+      "title": "Basic GitHub Stars Analytics Dashboard",
+      "human": "PIVOT",
+      "before": "PIVOT",
+      "after": "PIVOT",
+      "score": 67.3
+    },
+    {
+      "id": "lbl_15",
+      "title": "Docker Compose Visual Editor",
+      "human": "PIVOT",
+      "before": "PIVOT",
+      "after": "PIVOT",
+      "score": 64.5
+    },
+    {
+      "id": "lbl_16",
+      "title": "AI Prompt Rewriter Hotkey Utility",
+      "human": "PIVOT",
+      "before": "GO",
+      "after": "PIVOT",
+      "score": 71.7
+    },
+    {
+      "id": "lbl_17",
+      "title": "Subterranean Ultrasonic Vineyard Moisture Mesh",
+      "human": "INSUFFICIENT_EVIDENCE",
+      "before": "INSUFFICIENT_EVIDENCE",
+      "after": "INSUFFICIENT_EVIDENCE",
+      "score": 0.0
+    },
+    {
+      "id": "lbl_18",
+      "title": "Cryogenic Quantum Microwave Resonator Calibrator",
+      "human": "INSUFFICIENT_EVIDENCE",
+      "before": "INSUFFICIENT_EVIDENCE",
+      "after": "INSUFFICIENT_EVIDENCE",
+      "score": 0.0
+    },
+    {
+      "id": "lbl_19",
+      "title": "Antarctic Ice-Core Bubble Spectroscopy Indexer",
+      "human": "INSUFFICIENT_EVIDENCE",
+      "before": "INSUFFICIENT_EVIDENCE",
+      "after": "INSUFFICIENT_EVIDENCE",
+      "score": 0.0
+    },
+    {
+      "id": "lbl_20",
+      "title": "Medieval Paleography Ink Pigmentation Classifier",
+      "human": "INSUFFICIENT_EVIDENCE",
+      "before": "INSUFFICIENT_EVIDENCE",
+      "after": "INSUFFICIENT_EVIDENCE",
+      "score": 0.0
+    }
+  ]
+}
+
+=== CPU LoRA Training Log Tail (Qwen/Qwen2.5-0.5B-Instruct, 288 train rows) ===
+[epoch 1/1 step 135/288] loss=0.5210 elapsed=1538.2s
+[epoch 1/1 step 150/288] loss=0.2799 elapsed=1715.4s
+[epoch 1/1 step 165/288] loss=0.1964 elapsed=1884.4s
+[epoch 1/1 step 180/288] loss=0.1566 elapsed=2090.6s
+[epoch 1/1 step 195/288] loss=0.5179 elapsed=2276.8s
+[epoch 1/1 step 210/288] loss=0.0077 elapsed=2441.0s
+[epoch 1/1 step 225/288] loss=0.0741 elapsed=2612.4s
+[epoch 1/1 step 240/288] loss=0.1106 elapsed=2806.2s
+[epoch 1/1 step 255/288] loss=0.1281 elapsed=2969.0s
+[epoch 1/1 step 270/288] loss=0.3218 elapsed=3182.5s
+[epoch 1/1 step 285/288] loss=0.2344 elapsed=3468.4s
+[epoch 1/1 step 288/288] loss=0.1151 elapsed=3532.4s
+
+=== eval/results/finetune_comparison.json ===
+[
+  {
+    "model": "naive-midpoint-baseline (executed)",
+    "status": "EXECUTED",
+    "n_examples": 72,
+    "mae": 1.528,
+    "within_1pt_share": 0.417,
+    "valid_json_rate": 1.0,
+    "real_evidence_id_share": 1.0,
+    "avg_latency_ms": 0.004,
+    "cost_per_score_usd": 0.0
+  },
+  {
+    "model": "m10-calibrated-fallback@v1 (executed)",
+    "status": "EXECUTED",
+    "n_examples": 72,
+    "mae": 1.193,
+    "within_1pt_share": 0.528,
+    "valid_json_rate": 1.0,
+    "real_evidence_id_share": 1.0,
+    "avg_latency_ms": 0.049,
+    "cost_per_score_usd": 0.0
+  },
+  {
+    "model": "base-qwen2.5-1.5b",
+    "status": "NOT_RUN: requires local llama.cpp/Ollama server (M10_LOCAL_LLM_URL)",
+    "n_examples": 72
+  },
+  {
+    "model": "finetuned-lora-qwen2.5-1.5b",
+    "status": "NOT_RUN: requires Colab T4 GPU LoRA training (see docs/MANUAL_STEPS.md)",
+    "n_examples": 72
+  },
+  {
+    "model": "hosted-llm (gpt-4o-mini)",
+    "status": "NOT_RUN: requires LLM_API_KEY env var",
+    "n_examples": 72
+  },
+  {
+    "model": "lora-qwen2.5-0.5b-instruct (CPU fallback)",
+    "status": "PARTIAL: 288/288 train steps completed on CPU (initial_eval_loss=1.7201 -> final batch loss=0.1151, elapsed=3532.4s); stopped during post-epoch eval due to 23:59 submission cutoff; 72-row generative eval NOT_RUN",
+    "n_examples": 72
+  }
+]

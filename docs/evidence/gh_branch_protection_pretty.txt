@@ -1,0 +1,29 @@
+{
+  "protected_branch": "main",
+  "enforce_admins": true,
+  "required_pull_request_reviews": {
+    "required_approving_review_count": 0,
+    "dismiss_stale_reviews": false
+  },
+  "required_status_checks": [
+    "lint-type-test",
+    "ui-component-tests",
+    "manifest-validation",
+    "docker-build-and-scan (agentops)",
+    "docker-build-and-scan (analyst)",
+    "docker-build-and-scan (critic)",
+    "docker-build-and-scan (gateway)",
+    "docker-build-and-scan (ideation)",
+    "docker-build-and-scan (kb)",
+    "docker-build-and-scan (orchestrator)",
+    "docker-build-and-scan (profile)",
+    "docker-build-and-scan (scorer)",
+    "docker-build-and-scan (scouts)",
+    "docker-build-and-scan (tools)",
+    "docker-build-and-scan (ui)",
+    "docker-build-and-scan (validators)",
+    "docker-build-and-scan (verdict)"
+  ],
+  "allow_force_pushes": false,
+  "allow_deletions": false
+}

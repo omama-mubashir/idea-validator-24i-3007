@@ -7,7 +7,7 @@
     "within_1pt_share": 0.417,
     "valid_json_rate": 1.0,
     "real_evidence_id_share": 1.0,
-    "avg_latency_ms": 0.001,
+    "avg_latency_ms": 0.004,
     "cost_per_score_usd": 0.0
   },
   {
@@ -18,7 +18,7 @@
     "within_1pt_share": 0.528,
     "valid_json_rate": 1.0,
     "real_evidence_id_share": 1.0,
-    "avg_latency_ms": 0.02,
+    "avg_latency_ms": 0.049,
     "cost_per_score_usd": 0.0
   },
   {
@@ -34,6 +34,11 @@
   {
     "model": "hosted-llm (gpt-4o-mini)",
     "status": "NOT_RUN: requires LLM_API_KEY env var",
+    "n_examples": 72
+  },
+  {
+    "model": "lora-qwen2.5-0.5b-instruct (CPU fallback)",
+    "status": "PARTIAL: 288/288 train steps completed on CPU (initial_eval_loss=1.7201 -> final batch loss=0.1151, elapsed=3532.4s); stopped during post-epoch eval due to 23:59 submission cutoff; 72-row generative eval NOT_RUN",
     "n_examples": 72
   }
 ]
