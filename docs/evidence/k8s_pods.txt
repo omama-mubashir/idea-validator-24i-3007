@@ -1,0 +1,21 @@
+NAME                            READY   STATUS      RESTARTS      AGE     IP               NODE                     NOMINATED NODE   READINESS GATES
+agentops-76d7658b84-g94cc       1/1     Running     0             2m14s   192.168.216.26   idea-val-control-plane   <none>           <none>
+analyst-656fd87c97-7rzmp        1/1     Running     0             2m18s   192.168.216.61   idea-val-control-plane   <none>           <none>
+critic-dbb7dfbd5-wpqhj          1/1     Running     0             2m16s   192.168.216.25   idea-val-control-plane   <none>           <none>
+evaluation-job-4w4fc            0/1     Completed   0             6m57s   192.168.216.51   idea-val-control-plane   <none>           <none>
+gateway-858f5c958-mrxg8         1/1     Running     0             66s     192.168.216.14   idea-val-control-plane   <none>           <none>
+ideation-768849b797-dqjnb       1/1     Running     0             2m18s   192.168.216.62   idea-val-control-plane   <none>           <none>
+kb-7d56d54bc9-2gx89             1/1     Running     0             2m19s   192.168.216.59   idea-val-control-plane   <none>           <none>
+model-import-job-nv4mb          0/1     Completed   0             6m57s   192.168.216.50   idea-val-control-plane   <none>           <none>
+orchestrator-5cfcfd8f78-gjg88   1/1     Running     0             2m20s   192.168.216.56   idea-val-control-plane   <none>           <none>
+postgres-0                      1/1     Running     0             2m18s   192.168.216.5    idea-val-control-plane   <none>           <none>
+profile-7dcf59d8f8-g8bd7        1/1     Running     1 (82s ago)   2m21s   192.168.216.55   idea-val-control-plane   <none>           <none>
+qdrant-0                        1/1     Running     0             2m19s   192.168.216.60   idea-val-control-plane   <none>           <none>
+redis-854f798bcf-htqtp          1/1     Running     0             2m23s   192.168.216.52   idea-val-control-plane   <none>           <none>
+scorer-6f8674bc7c-pzb6s         1/1     Running     0             2m17s   192.168.216.9    idea-val-control-plane   <none>           <none>
+scouts-d5f4bf47c-rkhwp          1/1     Running     0             2m20s   192.168.216.58   idea-val-control-plane   <none>           <none>
+tools-688d69858-6l26t           1/1     Running     0             2m20s   192.168.216.57   idea-val-control-plane   <none>           <none>
+ui-bf54684d4-2ml22              1/1     Running     0             2m22s   192.168.216.53   idea-val-control-plane   <none>           <none>
+validators-755f449fcd-pxkbk     1/1     Running     0             2m18s   192.168.216.63   idea-val-control-plane   <none>           <none>
+verdict-567c955457-cvhts        1/1     Running     0             86s     192.168.216.10   idea-val-control-plane   <none>           <none>
+verdict-567c955457-rxmhd        1/1     Running     0             2m16s   192.168.216.8    idea-val-control-plane   <none>           <none>

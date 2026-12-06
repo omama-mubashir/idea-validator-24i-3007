@@ -18,5 +18,6 @@ COPY services/validators/ ./services/validators/
 COPY services/verdict/ ./services/verdict/
 COPY eval/ ./eval/
 COPY jobs/evaluation/ ./jobs/evaluation/
+RUN chown -R app:app /app/eval
 USER app
 CMD ["python", "-m", "jobs.evaluation.run_eval"]

@@ -1,0 +1,91 @@
+LIVE E2E VERIFICATION PASSED: {
+  "ui_served": true,
+  "U1_profile": {
+    "profile_version": 2,
+    "goal": "portfolio"
+  },
+  "U4_approval_and_U6_verdict": {
+    "run_id": "run_c82ba712",
+    "idea_id": "idea_b33f8228",
+    "verdict": "GO",
+    "stability": "STABLE",
+    "score": 77.3,
+    "confidence": 0.8903
+  },
+  "U8_challenge": {
+    "new_version": 2,
+    "new_score": 75.8,
+    "challenge": {
+      "accepted_objections": 1,
+      "rejected_objections": 0,
+      "details": [
+        {
+          "claim_id": "skeptic_comp_1",
+          "supported": true,
+          "reason": "Verified against 1 KB evidence item(s).",
+          "valid_evidence_ids": [
+            "card_d2a39faf55#c0"
+          ]
+        }
+      ]
+    }
+  },
+  "U7_whatif": {
+    "version": 3,
+    "score": 79.4,
+    "verdict": "GO",
+    "stability": "STABLE"
+  },
+  "U5_clarify_nogo": {
+    "verdict": "NO-GO",
+    "gates": {
+      "evidence": "pass",
+      "feasibility": "fail",
+      "risk": "pass",
+      "duplicate": "pass"
+    },
+    "gate_details": {
+      "feasibility": "Estimated 350h exceeds student capacity 120h (gap: 230h)."
+    }
+  },
+  "U9_history_compare": {
+    "ideas_count": 2
+  },
+  "U2_discover": {
+    "ranked_count": 2,
+    "top_title": "Devtools Offline Guard (for portfolio)",
+    "top_verdict": "GO"
+  },
+  "M13_agenticops": {
+    "dashboard": {
+      "total_runs": 5,
+      "total_trace_events": 65,
+      "total_cost_usd": 0.016,
+      "avg_cost_usd": 0.0032,
+      "cache_hit_rate": 0.0,
+      "fallbacks": 0,
+      "blocked_injections": 0,
+      "approvals": 1,
+      "avg_latency_ms_by_agent": {
+        "competition_scorer": 0.05,
+        "critic_guardrails": 0.16,
+        "demand_pain_scorer": 0.07,
+        "differentiation_scorer": 0.06,
+        "feasibility_scorer": 0.05,
+        "gap_analyst": 568.04,
+        "ideator": 0.11,
+        "kb": 228.43,
+        "learning_scorer": 0.04,
+        "niche_analyst": 0.09,
+        "orchestrator": 1459.53,
+        "risk_scorer": 0.08,
+        "skeptic": 0.23,
+        "validation_scorers": 204.95,
+        "verdict_engine": 5.95
+      }
+    },
+    "replayed_steps": 17,
+    "drift_total_cards": 1702,
+    "registry_count": 12
+  }
+}

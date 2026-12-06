@@ -1,0 +1,18 @@
+NAME                                                        POD-SELECTOR     AGE
+networkpolicy.networking.k8s.io/allow-dns-egress            <none>           28m
+networkpolicy.networking.k8s.io/allow-internal-egress       app notin (ui)   28m
+networkpolicy.networking.k8s.io/allow-tool-layer-internet   app=tool-layer   28m
+networkpolicy.networking.k8s.io/allow-ui-to-gateway-only    app=ui           28m
+networkpolicy.networking.k8s.io/default-deny-egress         <none>           28m
+
+NAME                                              REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/gateway-hpa   Deployment/gateway   cpu: 28%/70%   1         4         1          28m
+
+NAME                                SCHEDULE       TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cronjob.batch/ingestion-freshness   30 */6 * * *   <none>     False     0        <none>          6m57s
+cronjob.batch/scout-github          15 */6 * * *   <none>     False     0        <none>          6m57s
+cronjob.batch/scout-hn              0 */6 * * *    <none>     False     0        <none>          6m57s
+
+NAME                         STATUS     COMPLETIONS   DURATION   AGE
+job.batch/evaluation-job     Complete   1/1           22s        6m57s
+job.batch/model-import-job   Complete   1/1           8s         6m57s

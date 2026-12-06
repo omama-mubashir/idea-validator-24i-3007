@@ -15,9 +15,10 @@ spec:
           restartPolicy: OnFailure
           securityContext:
             runAsNonRoot: true
+            runAsUser: 1000
           containers:
             - name: scout
-              image: idea-validator/scouts:v1.0.0
+              image: idea-validator/scouts:a48984c
               imagePullPolicy: IfNotPresent
               command: ["python", "-m", "src.cli", "--source", "hn", "--limit", "50"]
               envFrom:
@@ -44,9 +45,10 @@ spec:
           restartPolicy: OnFailure
           securityContext:
             runAsNonRoot: true
+            runAsUser: 1000
           containers:
             - name: scout
-              image: idea-validator/scouts:v1.0.0
+              image: idea-validator/scouts:a48984c
               imagePullPolicy: IfNotPresent
               command: ["python", "-m", "src.cli", "--source", "github", "--limit", "40"]
               envFrom:
@@ -73,9 +75,10 @@ spec:
           restartPolicy: OnFailure
           securityContext:
             runAsNonRoot: true
+            runAsUser: 1000
           containers:
             - name: ingestion
-              image: idea-validator/ingestion:v1.0.0
+              image: idea-validator/ingestion:a48984c
               imagePullPolicy: IfNotPresent
               command: ["python", "-m", "jobs.ingestion.ingest", "--kb-url", "http://kb:8000"]
               envFrom:
@@ -100,9 +103,10 @@ spec:
       restartPolicy: Never
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1000
       containers:
         - name: evaluation
-          image: idea-validator/evaluation:v1.0.0
+          image: idea-validator/evaluation:a48984c
           imagePullPolicy: IfNotPresent
           command: ["python", "-m", "jobs.evaluation.run_eval"]
           envFrom:
@@ -127,9 +131,10 @@ spec:
       restartPolicy: Never
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1000
       containers:
         - name: model-import
-          image: idea-validator/scorer:v1.0.0
+          image: idea-validator/scorer:a48984c
           imagePullPolicy: IfNotPresent
           command: ["python", "-c", "print('Fine-tuned weights import hook ready; fallback active if M10_WEIGHTS_PATH absent')"]
           resources:

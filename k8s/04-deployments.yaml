@@ -26,18 +26,18 @@ spec:
     metadata:
       labels: { app: ui, module: m1-ui }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 101 }
       containers:
         - name: ui
-          image: idea-validator/ui:v1.0.0
+          image: idea-validator/ui:a48984c
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8080 }]
           envFrom: [{ configMapRef: { name: app-config } }]
           livenessProbe: { httpGet: { path: /health, port: 8080 }, initialDelaySeconds: 5, periodSeconds: 10 }
           readinessProbe: { httpGet: { path: /ready, port: 8080 }, initialDelaySeconds: 3, periodSeconds: 5 }
           resources:
-            requests: { cpu: 50m, memory: 64Mi }
-            limits: { cpu: 200m, memory: 128Mi }
+            requests: { cpu: 10m, memory: 24Mi }
+            limits: { cpu: 100m, memory: 64Mi }
 ---
 apiVersion: v1
 kind: Service
@@ -67,10 +67,10 @@ spec:
     metadata:
       labels: { app: gateway, module: m1-gateway }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 1000 }
       containers:
         - name: gateway
-          image: idea-validator/gateway:v1.0.0
+          image: idea-validator/gateway:a48984c
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           envFrom:
@@ -79,8 +79,8 @@ spec:
           livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 10 }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 5 }
           resources:
-            requests: { cpu: 100m, memory: 128Mi }
-            limits: { cpu: 400m, memory: 256Mi }
+            requests: { cpu: 25m, memory: 80Mi }
+            limits: { cpu: 250m, memory: 192Mi }
 ---
 apiVersion: v1
 kind: Service
@@ -110,10 +110,10 @@ spec:
     metadata:
       labels: { app: profile, module: m2 }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 1000 }
       containers:
         - name: profile
-          image: idea-validator/profile:v1.0.0
+          image: idea-validator/profile:a48984c
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           envFrom:
@@ -122,8 +122,8 @@ spec:
           livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 10 }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 5 }
           resources:
-            requests: { cpu: 100m, memory: 128Mi }
-            limits: { cpu: 300m, memory: 256Mi }
+            requests: { cpu: 25m, memory: 80Mi }
+            limits: { cpu: 250m, memory: 192Mi }
 ---
 apiVersion: v1
 kind: Service
@@ -153,10 +153,10 @@ spec:
     metadata:
       labels: { app: orchestrator, module: m3 }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 1000 }
       containers:
         - name: orchestrator
-          image: idea-validator/orchestrator:v1.0.0
+          image: idea-validator/orchestrator:a48984c
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           envFrom:
@@ -165,8 +165,8 @@ spec:
           livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 10 }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 5 }
           resources:
-            requests: { cpu: 100m, memory: 128Mi }
-            limits: { cpu: 400m, memory: 256Mi }
+            requests: { cpu: 30m, memory: 112Mi }
+            limits: { cpu: 300m, memory: 224Mi }
 ---
 apiVersion: v1
 kind: Service
@@ -196,10 +196,10 @@ spec:
     metadata:
       labels: { app: tool-layer, module: m5 }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 1000 }
       containers:
         - name: tools
-          image: idea-validator/tools:v1.0.0
+          image: idea-validator/tools:a48984c
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           envFrom:
@@ -208,8 +208,8 @@ spec:
           livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 10 }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 5 }
           resources:
-            requests: { cpu: 100m, memory: 128Mi }
-            limits: { cpu: 300m, memory: 256Mi }
+            requests: { cpu: 20m, memory: 96Mi }
+            limits: { cpu: 200m, memory: 192Mi }
 ---
 apiVersion: v1
 kind: Service
@@ -239,18 +239,18 @@ spec:
     metadata:
       labels: { app: scouts, module: m4 }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 1000 }
       containers:
         - name: scouts
-          image: idea-validator/scouts:v1.0.0
+          image: idea-validator/scouts:a48984c
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           envFrom: [{ configMapRef: { name: app-config } }]
           livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 10 }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 5 }
           resources:
-            requests: { cpu: 50m, memory: 96Mi }
-            limits: { cpu: 250m, memory: 256Mi }
+            requests: { cpu: 20m, memory: 72Mi }
+            limits: { cpu: 200m, memory: 160Mi }
 ---
 apiVersion: v1
 kind: Service
@@ -280,18 +280,18 @@ spec:
     metadata:
       labels: { app: kb, module: m6 }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 1000 }
       containers:
         - name: kb
-          image: idea-validator/kb:v1.0.0
+          image: idea-validator/kb:a48984c
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           envFrom: [{ configMapRef: { name: app-config } }]
           livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 10 }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 5 }
           resources:
-            requests: { cpu: 150m, memory: 256Mi }
-            limits: { cpu: 500m, memory: 512Mi }
+            requests: { cpu: 40m, memory: 160Mi }
+            limits: { cpu: 400m, memory: 320Mi }
 ---
 apiVersion: v1
 kind: Service
@@ -321,18 +321,18 @@ spec:
     metadata:
       labels: { app: analyst, module: m7 }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 1000 }
       containers:
         - name: analyst
-          image: idea-validator/analyst:v1.0.0
+          image: idea-validator/analyst:a48984c
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           envFrom: [{ configMapRef: { name: app-config } }]
           livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 10 }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 5 }
           resources:
-            requests: { cpu: 100m, memory: 128Mi }
-            limits: { cpu: 300m, memory: 256Mi }
+            requests: { cpu: 25m, memory: 128Mi }
+            limits: { cpu: 250m, memory: 256Mi }
 ---
 apiVersion: v1
 kind: Service
@@ -362,10 +362,10 @@ spec:
     metadata:
       labels: { app: ideation, module: m8 }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 1000 }
       containers:
         - name: ideation
-          image: idea-validator/ideation:v1.0.0
+          image: idea-validator/ideation:a48984c
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           envFrom:
@@ -374,8 +374,8 @@ spec:
           livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 10 }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 5 }
           resources:
-            requests: { cpu: 100m, memory: 128Mi }
-            limits: { cpu: 300m, memory: 256Mi }
+            requests: { cpu: 20m, memory: 72Mi }
+            limits: { cpu: 200m, memory: 160Mi }
 ---
 apiVersion: v1
 kind: Service
@@ -405,18 +405,18 @@ spec:
     metadata:
       labels: { app: validators, module: m9 }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 1000 }
       containers:
         - name: validators
-          image: idea-validator/validators:v1.0.0
+          image: idea-validator/validators:a48984c
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           envFrom: [{ configMapRef: { name: app-config } }]
           livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 10 }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 5 }
           resources:
-            requests: { cpu: 100m, memory: 128Mi }
-            limits: { cpu: 300m, memory: 256Mi }
+            requests: { cpu: 20m, memory: 80Mi }
+            limits: { cpu: 200m, memory: 160Mi }
 ---
 apiVersion: v1
 kind: Service
@@ -446,10 +446,10 @@ spec:
     metadata:
       labels: { app: scorer, module: m10 }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 1000 }
       containers:
         - name: scorer
-          image: idea-validator/scorer:v1.0.0
+          image: idea-validator/scorer:a48984c
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           envFrom:
@@ -458,8 +458,8 @@ spec:
           livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 10 }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 5 }
           resources:
-            requests: { cpu: 100m, memory: 192Mi }
-            limits: { cpu: 500m, memory: 512Mi }
+            requests: { cpu: 25m, memory: 96Mi }
+            limits: { cpu: 400m, memory: 384Mi }
 ---
 apiVersion: v1
 kind: Service
@@ -489,10 +489,10 @@ spec:
     metadata:
       labels: { app: verdict, module: m11 }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 1000 }
       containers:
         - name: verdict
-          image: idea-validator/verdict:v1.0.0
+          image: idea-validator/verdict:a48984c
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           envFrom:
@@ -501,8 +501,8 @@ spec:
           livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 10 }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 3, periodSeconds: 5 }
           resources:
-            requests: { cpu: 100m, memory: 128Mi }
-            limits: { cpu: 300m, memory: 256Mi }
+            requests: { cpu: 20m, memory: 72Mi }
+            limits: { cpu: 200m, memory: 160Mi }
 ---
 apiVersion: v1
 kind: Service
@@ -532,18 +532,18 @@ spec:
     metadata:
       labels: { app: critic, module: m12 }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 1000 }
       containers:
         - name: critic
-          image: idea-validator/critic:v1.0.0
+          image: idea-validator/critic:a48984c
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           envFrom: [{ configMapRef: { name: app-config } }]
           livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 10 }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 3, periodSeconds: 5 }
           resources:
-            requests: { cpu: 100m, memory: 128Mi }
-            limits: { cpu: 300m, memory: 256Mi }
+            requests: { cpu: 20m, memory: 72Mi }
+            limits: { cpu: 200m, memory: 160Mi }
 ---
 apiVersion: v1
 kind: Service
@@ -573,18 +573,18 @@ spec:
     metadata:
       labels: { app: agentops, module: m13 }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 1000, fsGroup: 1000 }
       containers:
         - name: agentops
-          image: idea-validator/agentops:v1.0.0
+          image: idea-validator/agentops:a48984c
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           envFrom: [{ configMapRef: { name: app-config } }]
           livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 5, periodSeconds: 10 }
           readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 3, periodSeconds: 5 }
           resources:
-            requests: { cpu: 100m, memory: 128Mi }
-            limits: { cpu: 300m, memory: 256Mi }
+            requests: { cpu: 20m, memory: 72Mi }
+            limits: { cpu: 200m, memory: 160Mi }
           volumeMounts:
             - name: traces-vol
               mountPath: /app/traces
