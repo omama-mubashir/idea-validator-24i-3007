@@ -1,0 +1,41 @@
+# Secrets & local env
+.env
+.env.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Node / UI
+node_modules/
+services/ui/dist/
+services/ui/.vite/
+
+# Large model weights & temporary artifacts (never commit weights to git)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+models/weights/
+!models/weights/.gitkeep
+
+# Local runtime volumes / logs
+traces/*.jsonl
+!traces/.gitkeep
+data/raw/
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db

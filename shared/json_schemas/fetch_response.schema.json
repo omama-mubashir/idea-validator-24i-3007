@@ -1,0 +1,59 @@
+{
+  "description": "M5 POST /fetch sanitized response.",
+  "properties": {
+    "url": {
+      "title": "Url",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "status_code": {
+      "title": "Status Code",
+      "type": "integer"
+    },
+    "content_type": {
+      "title": "Content Type",
+      "type": "string"
+    },
+    "data": {
+      "title": "Data"
+    },
+    "sanitized_text": {
+      "default": "",
+      "title": "Sanitized Text",
+      "type": "string"
+    },
+    "injections_stripped": {
+      "default": 0,
+      "title": "Injections Stripped",
+      "type": "integer"
+    },
+    "blocked_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blocked Reasons",
+      "type": "array"
+    },
+    "cache_hit": {
+      "default": false,
+      "title": "Cache Hit",
+      "type": "boolean"
+    },
+    "fetched_at": {
+      "title": "Fetched At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "url",
+    "source",
+    "status_code",
+    "content_type",
+    "data"
+  ],
+  "title": "FetchResponse",
+  "type": "object"
+}

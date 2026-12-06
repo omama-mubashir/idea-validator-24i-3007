@@ -1,0 +1,71 @@
+{
+  "description": "Student profile stored in M2 and used in discovery & feasibility.",
+  "properties": {
+    "user_id": {
+      "title": "User Id",
+      "type": "string"
+    },
+    "skills": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Skills",
+      "type": "array"
+    },
+    "hours_per_week": {
+      "default": 10.0,
+      "exclusiveMinimum": 0,
+      "title": "Hours Per Week",
+      "type": "number"
+    },
+    "weeks_available": {
+      "default": 12,
+      "exclusiveMinimum": 0,
+      "title": "Weeks Available",
+      "type": "integer"
+    },
+    "team_size": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Team Size",
+      "type": "integer"
+    },
+    "compute": {
+      "default": "laptop",
+      "enum": [
+        "laptop",
+        "free_gpu",
+        "paid"
+      ],
+      "title": "Compute",
+      "type": "string"
+    },
+    "goal": {
+      "default": "portfolio",
+      "enum": [
+        "startup",
+        "portfolio",
+        "course_project"
+      ],
+      "title": "Goal",
+      "type": "string"
+    },
+    "interests": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Interests",
+      "type": "array"
+    },
+    "profile_version": {
+      "default": 1,
+      "title": "Profile Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "user_id"
+  ],
+  "title": "StudentProfile",
+  "type": "object"
+}

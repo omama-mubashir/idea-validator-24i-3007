@@ -1,0 +1,311 @@
+{
+  "$defs": {
+    "DimensionScore": {
+      "description": "Score for one of the six evaluation dimensions (0..5).",
+      "properties": {
+        "dimension": {
+          "enum": [
+            "demand_pain",
+            "competition",
+            "differentiation",
+            "feasibility",
+            "risk",
+            "learning"
+          ],
+          "title": "Dimension",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 5.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "features": {
+          "additionalProperties": true,
+          "title": "Features",
+          "type": "object"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "rubric_version": {
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "abstained": {
+          "default": false,
+          "title": "Abstained",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "dimension",
+        "score",
+        "confidence",
+        "reason",
+        "rubric_version",
+        "model"
+      ],
+      "title": "DimensionScore",
+      "type": "object"
+    },
+    "StudentProfile": {
+      "description": "Student profile stored in M2 and used in discovery & feasibility.",
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "skills": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Skills",
+          "type": "array"
+        },
+        "hours_per_week": {
+          "default": 10.0,
+          "exclusiveMinimum": 0,
+          "title": "Hours Per Week",
+          "type": "number"
+        },
+        "weeks_available": {
+          "default": 12,
+          "exclusiveMinimum": 0,
+          "title": "Weeks Available",
+          "type": "integer"
+        },
+        "team_size": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Team Size",
+          "type": "integer"
+        },
+        "compute": {
+          "default": "laptop",
+          "enum": [
+            "laptop",
+            "free_gpu",
+            "paid"
+          ],
+          "title": "Compute",
+          "type": "string"
+        },
+        "goal": {
+          "default": "portfolio",
+          "enum": [
+            "startup",
+            "portfolio",
+            "course_project"
+          ],
+          "title": "Goal",
+          "type": "string"
+        },
+        "interests": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Interests",
+          "type": "array"
+        },
+        "profile_version": {
+          "default": 1,
+          "title": "Profile Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "user_id"
+      ],
+      "title": "StudentProfile",
+      "type": "object"
+    },
+    "VerdictInputMetadata": {
+      "description": "Quantitative and gate metadata passed alongside the six dimension scores to M11.",
+      "properties": {
+        "n_sources": {
+          "default": 0,
+          "title": "N Sources",
+          "type": "integer"
+        },
+        "n_platforms": {
+          "default": 0,
+          "title": "N Platforms",
+          "type": "integer"
+        },
+        "estimated_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Hours"
+        },
+        "legal_safety_blocker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Legal Safety Blocker"
+        },
+        "duplicate_product_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duplicate Product Name"
+        },
+        "duplicate_same_user": {
+          "default": false,
+          "title": "Duplicate Same User",
+          "type": "boolean"
+        },
+        "challenge_adjustments": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object"
+          },
+          "title": "Challenge Adjustments",
+          "type": "object"
+        }
+      },
+      "title": "VerdictInputMetadata",
+      "type": "object"
+    },
+    "VerdictRequest": {
+      "description": "Input payload for M11 POST /verdict.",
+      "properties": {
+        "idea_id": {
+          "title": "Idea Id",
+          "type": "string"
+        },
+        "version": {
+          "default": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "profile": {
+          "$ref": "#/$defs/StudentProfile"
+        },
+        "scores": {
+          "items": {
+            "$ref": "#/$defs/DimensionScore"
+          },
+          "title": "Scores",
+          "type": "array"
+        },
+        "metadata": {
+          "$ref": "#/$defs/VerdictInputMetadata"
+        },
+        "config_override": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Config Override"
+        }
+      },
+      "required": [
+        "idea_id",
+        "run_id",
+        "profile",
+        "scores"
+      ],
+      "title": "VerdictRequest",
+      "type": "object"
+    }
+  },
+  "description": "Input payload for M11 POST /whatif.",
+  "properties": {
+    "verdict_request": {
+      "$ref": "#/$defs/VerdictRequest"
+    },
+    "dimension": {
+      "anyOf": [
+        {
+          "enum": [
+            "demand_pain",
+            "competition",
+            "differentiation",
+            "feasibility",
+            "risk",
+            "learning"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dimension"
+    },
+    "new_score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "New Score"
+    },
+    "apply_best": {
+      "default": true,
+      "title": "Apply Best",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "verdict_request"
+  ],
+  "title": "WhatIfRequest",
+  "type": "object"
+}

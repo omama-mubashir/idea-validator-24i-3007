@@ -1,0 +1,29 @@
+[project]
+name = "cs4032-idea-validator"
+version = "1.0.0"
+description = "Idea Generator with Go / No-Go — CS4032 Semester Project"
+authors = [{ name = "Omama Mubashir", email = "i243007@nu.edu.pk" }]
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = ["node_modules", ".venv", "services/ui"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_return_any = false
+check_untyped_defs = true
+explicit_package_bases = true
+namespace_packages = true
+
+[tool.pytest.ini_options]
+testpaths = ["services", "eval", "jobs"]
+pythonpath = ["."]
+addopts = "-q"

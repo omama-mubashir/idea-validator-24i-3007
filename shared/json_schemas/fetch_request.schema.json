@@ -1,0 +1,41 @@
+{
+  "description": "M5 POST /fetch request from M4 Scouts.",
+  "properties": {
+    "url": {
+      "title": "Url",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "params": {
+      "additionalProperties": true,
+      "title": "Params",
+      "type": "object"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Run Id"
+    },
+    "bypass_cache": {
+      "default": false,
+      "title": "Bypass Cache",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "url",
+    "source"
+  ],
+  "title": "FetchRequest",
+  "type": "object"
+}
