@@ -3,8 +3,6 @@ name: pr-checks
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [fix/ci-and-mypy]
 
 jobs:
   lint-type-test:
@@ -80,3 +78,4 @@ jobs:
         run: |
           curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
           trivy image --severity CRITICAL --exit-code 1 idea-validator/${{ matrix.service }}:${{ github.sha }}
+
