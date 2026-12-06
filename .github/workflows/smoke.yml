@@ -1,0 +1,7 @@
+name: smoke-ci
+on: [push, pull_request]
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "GitHub Actions alive"
