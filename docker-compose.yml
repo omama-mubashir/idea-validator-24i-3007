@@ -210,7 +210,7 @@ services:
     ports:
       - "8013:8000"
     volumes:
-      - ./traces:/app/traces
+      - traces_data:/app/traces
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
       interval: 10s
@@ -289,3 +289,4 @@ services:
 volumes:
   pg_data:
   qdrant_data:
+  traces_data:

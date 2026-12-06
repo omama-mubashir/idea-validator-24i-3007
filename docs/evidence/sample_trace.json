@@ -1,0 +1,466 @@
+{
+  "run_id": "run_93cc0691",
+  "steps": [
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 60,
+      "parent_step": null,
+      "agent": "critic_guardrails",
+      "kind": "decision",
+      "tool": "check_claims",
+      "input": {
+        "claims": 0,
+        "has_user_input": true
+      },
+      "output": {
+        "passed_input_rail": true,
+        "injection_detected": false,
+        "requires_approval": true,
+        "supported_claims": 0,
+        "rejected_claims": 0
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 2.09,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:07.390289+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 60,
+      "parent_step": null,
+      "agent": "critic_guardrails",
+      "kind": "decision",
+      "tool": "check_claims",
+      "input": {
+        "claims": 0,
+        "has_user_input": true
+      },
+      "output": {
+        "passed_input_rail": true,
+        "injection_detected": false,
+        "requires_approval": false,
+        "supported_claims": 0,
+        "rejected_claims": 0
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.09,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:07.912246+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 22,
+      "parent_step": null,
+      "agent": "kb",
+      "kind": "tool_call",
+      "tool": "search_kb",
+      "input": {
+        "query": "Local SQLite Schema Diff & Rollback CLI Offline CLI that compares SQLite migrations, warns on destructive drops, and generates rollback SQL.",
+        "source": null,
+        "niche": null
+      },
+      "output": {
+        "hits": 8,
+        "candidates": 3552
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 154.15,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:08.190123+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 32,
+      "parent_step": null,
+      "agent": "demand_pain_scorer",
+      "kind": "llm_call",
+      "tool": "m10_score",
+      "input": {
+        "dimension": "demand_pain",
+        "rubric": "demand_pain@v1"
+      },
+      "output": {
+        "score": 4.5,
+        "confidence": 0.92,
+        "fallback": false,
+        "fallback_reason": "Offline calibrated fallback"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 5.07,
+      "retries": 0,
+      "model": "rubric-calibrated-fallback@v1",
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:09.044041+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 32,
+      "parent_step": null,
+      "agent": "feasibility_scorer",
+      "kind": "llm_call",
+      "tool": "m10_score",
+      "input": {
+        "dimension": "feasibility",
+        "rubric": "feasibility@v1"
+      },
+      "output": {
+        "score": 4.5,
+        "confidence": 0.85,
+        "fallback": false,
+        "fallback_reason": "Offline calibrated fallback"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.06,
+      "retries": 0,
+      "model": "rubric-calibrated-fallback@v1",
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:09.325029+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 32,
+      "parent_step": null,
+      "agent": "risk_scorer",
+      "kind": "llm_call",
+      "tool": "m10_score",
+      "input": {
+        "dimension": "risk",
+        "rubric": "risk@v1"
+      },
+      "output": {
+        "score": 4.6,
+        "confidence": 0.82,
+        "fallback": false,
+        "fallback_reason": "Offline calibrated fallback"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.05,
+      "retries": 0,
+      "model": "rubric-calibrated-fallback@v1",
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:09.369791+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 32,
+      "parent_step": null,
+      "agent": "differentiation_scorer",
+      "kind": "llm_call",
+      "tool": "m10_score",
+      "input": {
+        "dimension": "differentiation",
+        "rubric": "differentiation@v1"
+      },
+      "output": {
+        "score": 3.4,
+        "confidence": 0.8,
+        "fallback": false,
+        "fallback_reason": "Offline calibrated fallback"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.13,
+      "retries": 0,
+      "model": "rubric-calibrated-fallback@v1",
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:09.356026+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 32,
+      "parent_step": null,
+      "agent": "competition_scorer",
+      "kind": "llm_call",
+      "tool": "m10_score",
+      "input": {
+        "dimension": "competition",
+        "rubric": "competition@v1"
+      },
+      "output": {
+        "score": 3.3,
+        "confidence": 0.85,
+        "fallback": false,
+        "fallback_reason": "Offline calibrated fallback"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.06,
+      "retries": 0,
+      "model": "rubric-calibrated-fallback@v1",
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:09.382630+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 32,
+      "parent_step": null,
+      "agent": "learning_scorer",
+      "kind": "llm_call",
+      "tool": "m10_score",
+      "input": {
+        "dimension": "learning",
+        "rubric": "learning@v1"
+      },
+      "output": {
+        "score": 3.0,
+        "confidence": 0.82,
+        "fallback": false,
+        "fallback_reason": "Offline calibrated fallback"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.06,
+      "retries": 0,
+      "model": "rubric-calibrated-fallback@v1",
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:09.393968+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 40,
+      "parent_step": null,
+      "agent": "validation_scorers",
+      "kind": "decision",
+      "tool": "run_parallel_scorers",
+      "input": {
+        "idea": "Local SQLite Schema Diff & Rollback CLI",
+        "evidence_count": 8
+      },
+      "output": {
+        "abstained": [],
+        "scores": {
+          "demand_pain": 4.5,
+          "competition": 3.3,
+          "differentiation": 3.4,
+          "feasibility": 4.5,
+          "risk": 4.6,
+          "learning": 3.0
+        }
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 737.98,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:09.461496+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 50,
+      "parent_step": null,
+      "agent": "verdict_engine",
+      "kind": "decision",
+      "tool": "evaluate_verdict",
+      "input": {
+        "idea_id": "idea_46f3d085",
+        "version": 1,
+        "goal": "portfolio"
+      },
+      "output": {
+        "verdict": "GO",
+        "stability": "STABLE",
+        "score": 77.3
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 16.5,
+      "retries": 0,
+      "model": "deterministic-m11",
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:09.665647+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 38,
+      "parent_step": null,
+      "agent": "skeptic",
+      "kind": "llm_call",
+      "tool": "build_skeptic_objections",
+      "input": {
+        "idea": "Local SQLite Schema Diff & Rollback CLI",
+        "target_dimension": null
+      },
+      "output": {
+        "objections": 1
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 1.78,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:10.273287+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 60,
+      "parent_step": null,
+      "agent": "critic_guardrails",
+      "kind": "decision",
+      "tool": "check_claims",
+      "input": {
+        "claims": 1,
+        "has_user_input": false
+      },
+      "output": {
+        "passed_input_rail": true,
+        "injection_detected": false,
+        "requires_approval": false,
+        "supported_claims": 1,
+        "rejected_claims": 0
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 2.64,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:10.557541+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 99,
+      "parent_step": null,
+      "agent": "orchestrator",
+      "kind": "decision",
+      "tool": "validate_complete",
+      "input": {
+        "title": "Local SQLite Schema Diff & Rollback CLI"
+      },
+      "output": {
+        "verdict": "GO",
+        "score": 77.3
+      },
+      "tokens_in": 1400,
+      "tokens_out": 0,
+      "cost_usd": 0.004,
+      "latency_ms": 3384.02,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:11.258388+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 60,
+      "parent_step": null,
+      "agent": "critic_guardrails",
+      "kind": "decision",
+      "tool": "check_claims",
+      "input": {
+        "claims": 1,
+        "has_user_input": false
+      },
+      "output": {
+        "passed_input_rail": true,
+        "injection_detected": false,
+        "requires_approval": false,
+        "supported_claims": 1,
+        "rejected_claims": 0
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.84,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:11.340025+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 50,
+      "parent_step": null,
+      "agent": "verdict_engine",
+      "kind": "decision",
+      "tool": "evaluate_verdict",
+      "input": {
+        "idea_id": "idea_46f3d085",
+        "version": 2,
+        "goal": "portfolio"
+      },
+      "output": {
+        "verdict": "GO",
+        "stability": "BORDERLINE",
+        "score": 75.8
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 11.09,
+      "retries": 0,
+      "model": "deterministic-m11",
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:11.380861+00:00"
+    },
+    {
+      "run_id": "run_93cc0691",
+      "step_id": 51,
+      "parent_step": null,
+      "agent": "verdict_engine",
+      "kind": "decision",
+      "tool": "apply_what_if",
+      "input": {
+        "dimension": "competition",
+        "new_score": 4.5,
+        "apply_best": false
+      },
+      "output": {
+        "verdict": "GO",
+        "version": 3,
+        "score": 79.4
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 17.76,
+      "retries": 0,
+      "model": "deterministic-m11",
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:37:11.800545+00:00"
+    }
+  ]
+}

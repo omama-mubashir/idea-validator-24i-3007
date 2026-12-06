@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-06T14:47:32.238351+00:00",
+  "data_freshness": {
+    "total_cards": 1702,
+    "min_published_at": "2009-08-28",
+    "max_published_at": "2026-12-06",
+    "latest_fetched_at": "2026-12-06T09:58:36.243552+00:00",
+    "sources": {
+      "hackernews": 831,
+      "github": 422,
+      "devto": 449
+    }
+  },
+  "niche_coverage": {
+    "active_niches": 25,
+    "top_niches": {
+      "ai_agents": 964,
+      "devtools": 720,
+      "productivity": 314,
+      "edtech": 248,
+      "ai": 234,
+      "cybersecurity": 225,
+      "general_software": 216,
+      "data_engineering": 182,
+      "webdev": 117,
+      "ecommerce": 77
+    }
+  },
+  "verdict_distribution": {
+    "GO": 0.652,
+    "NO-GO": 0.087,
+    "PIVOT": 0.174,
+    "INSUFFICIENT_EVIDENCE": 0.087
+  },
+  "baseline_distribution": {
+    "GO": 0.25,
+    "PIVOT": 0.3,
+    "NO-GO": 0.25,
+    "INSUFFICIENT_EVIDENCE": 0.2
+  },
+  "max_distribution_shift": 0.402,
+  "drift_alert": true
+}
