@@ -62,6 +62,6 @@ budgets:
   max_tokens_per_run: 25000
   max_pages_per_run: 12
   max_steps_per_run: 40
-  max_cost_usd_per_run: 0.10
+  max_cost_usd_per_run: 0.10  # Hard cost ceiling per run (USD)
   deep_search_approval_usd: 0.05
   max_debate_rounds: 3
