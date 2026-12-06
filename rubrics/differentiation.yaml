@@ -1,0 +1,57 @@
+dimension: differentiation
+version: 1
+rubric_id: differentiation@v1
+scale: "0-5"
+description: "Clarity and defensibility of the gap vs existing products."
+anchors:
+  5: "Sharp, verifiable gap that existing products miss (workflow, local-first, privacy, or domain fit)."
+  4: "Clear 10x improvement on a specific workflow bottleneck documented in complaints."
+  3: "Meaningful differentiator for a distinct user segment compared to existing tools."
+  2: "Minor UX or pricing tweak over existing products; easily copied."
+  1: "Nearly identical to an existing product with cosmetic rebranding only."
+  0: "Exact clone of an existing product for the exact same user."
+features:
+  - gap_count
+  - max_similarity_to_existing
+output_schema:
+  - score
+  - confidence
+  - evidence_ids
+  - reason
+examples:
+  - input: "Existing tools require cloud upload; target users explicitly demand air-gapped local execution"
+    expected:
+      score: 5.0
+      confidence: 0.85
+      evidence_ids: ["card_201#c0"]
+      reason: "Clear structural gap verified by user complaints."
+  - input: "Automates a 6-step manual CSV reconciliation reported in 3 cards"
+    expected:
+      score: 4.0
+      confidence: 0.8
+      evidence_ids: ["card_202#c0"]
+      reason: "Strong workflow automation gap."
+  - input: "Targets solo academic researchers instead of enterprise DevOps teams"
+    expected:
+      score: 3.0
+      confidence: 0.75
+      evidence_ids: ["card_203#c0"]
+      reason: "Distinct user segment differentiator."
+  - input: "Same features as existing tool but with dark mode and slightly lower price"
+    expected:
+      score: 2.0
+      confidence: 0.75
+      evidence_ids: ["card_204#c0"]
+      reason: "Thin UX/price difference only."
+  - input: "Rebuilds an existing OSS dashboard with a different CSS library"
+    expected:
+      score: 1.0
+      confidence: 0.8
+      evidence_ids: ["card_205#c0"]
+      reason: "Cosmetic difference only."
+  - input: "Identical feature set and target persona to an existing card"
+    expected:
+      score: 0.0
+      confidence: 0.9
+      evidence_ids: ["card_206#c0"]
+      reason: "Direct clone of an existing product."

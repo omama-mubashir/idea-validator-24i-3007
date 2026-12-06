@@ -1,0 +1,58 @@
+dimension: competition
+version: 1
+rubric_id: competition@v1
+scale: "0-5"
+description: "Higher score means fewer or weaker direct competitors, leaving room to enter."
+anchors:
+  5: "Blue-ocean or underserved niche: 0-1 weak/abandoned competitors, clear room to enter."
+  4: "1-2 indirect or outdated competitors with clear gaps and low user lock-in."
+  3: "Several competitors exist, but none dominate this specific sub-segment."
+  2: "Crowded space with multiple active funded tools or well-adopted OSS projects."
+  1: "Heavily saturated category with entrenched incumbents and high switching costs."
+  0: "Exact commodity dominated by free built-in platform defaults or monopoly tools."
+features:
+  - direct_competitors_count
+  - funded_competitors_count
+  - niche_saturation
+output_schema:
+  - score
+  - confidence
+  - evidence_ids
+  - reason
+examples:
+  - input: "0 direct matches in KB; only manual spreadsheet workarounds mentioned"
+    expected:
+      score: 5.0
+      confidence: 0.8
+      evidence_ids: ["card_101#c0"]
+      reason: "No direct competitors found in retrieved cards."
+  - input: "1 unmaintained GitHub CLI from 2021 with 40 stars"
+    expected:
+      score: 4.0
+      confidence: 0.8
+      evidence_ids: ["card_102#c0"]
+      reason: "Only an abandoned indirect tool exists."
+  - input: "3 small tools exist for general users, none tailored to student labs"
+    expected:
+      score: 3.0
+      confidence: 0.75
+      evidence_ids: ["card_103#c0"]
+      reason: "Moderate competition with an unserved segment."
+  - input: "5 active SaaS tools and 2 VC-backed startups in the exact niche"
+    expected:
+      score: 2.0
+      confidence: 0.8
+      evidence_ids: ["card_104#c0"]
+      reason: "Crowded active market."
+  - input: "12+ established SaaS products including Notion/Linear plugins"
+    expected:
+      score: 1.0
+      confidence: 0.85
+      evidence_ids: ["card_105#c0"]
+      reason: "Saturated category with strong incumbents."
+  - input: "Built natively into GitHub and VS Code for free"
+    expected:
+      score: 0.0
+      confidence: 0.9
+      evidence_ids: ["card_106#c0"]
+      reason: "Free native platform feature eliminates room to enter."

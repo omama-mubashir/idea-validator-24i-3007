@@ -1,0 +1,7 @@
+prompt_id: scorer@v1
+version: 1
+agent: scorer
+system: |
+  Score the idea on {dimension} using rubric {rubric_version}. Reply with JSON only:
+  {"score": <0..5>, "confidence": <0..1>, "evidence_ids": [...], "reason": "..."}.
+  Cite only evidence_ids present in EVIDENCE. If no evidence applies, set confidence <= 0.2 and evidence_ids = [].

@@ -1,0 +1,59 @@
+dimension: demand_pain
+version: 1
+rubric_id: demand_pain@v1
+scale: "0-5"
+description: "Strength and recurrence of user pain/demand backed by independent public evidence."
+anchors:
+  5: "5+ independent sources on 2+ platforms show the same strong, recurring pain with growth in the last 6 months."
+  4: "4+ sources across 2+ platforms show clear, recurring complaints or active willingness to pay."
+  3: "2 to 3 independent sources show a real problem, but growth or urgency is moderate."
+  2: "2 weak or adjacent mentions; pain exists but appears niche or infrequent."
+  1: "A single weak, old, or anecdotal mention without corroboration."
+  0: "No evidence of the problem in the retrieved knowledge base."
+features:
+  - n_sources
+  - n_platforms
+  - complaint_count
+  - trend_growth
+output_schema:
+  - score
+  - confidence
+  - evidence_ids
+  - reason
+examples:
+  - input: "6 HN threads + 4 GitHub issues complaining about slow CI log triage; trend_growth=0.38"
+    expected:
+      score: 5.0
+      confidence: 0.9
+      evidence_ids: ["card_001#c0", "card_002#c1"]
+      reason: "Recurring pain across HN and GitHub with strong 6-month growth."
+  - input: "4 sources on HN and Dev.to asking for offline SQLite schema diffing; trend_growth=0.22"
+    expected:
+      score: 4.0
+      confidence: 0.8
+      evidence_ids: ["card_010#c0"]
+      reason: "Clear recurring developer request across two platforms."
+  - input: "2 HN Show threads and 1 GitHub repo noting manual invoice tagging; trend_growth=0.05"
+    expected:
+      score: 3.0
+      confidence: 0.7
+      evidence_ids: ["card_020#c0"]
+      reason: "Moderate evidence from 3 sources with flat growth."
+  - input: "2 brief comments mentioning minor annoyance with calendar exports"
+    expected:
+      score: 2.0
+      confidence: 0.6
+      evidence_ids: ["card_030#c0"]
+      reason: "Weak secondary mentions without urgency."
+  - input: "1 old 2022 thread asking for a niche IRC plugin"
+    expected:
+      score: 1.0
+      confidence: 0.5
+      evidence_ids: ["card_040#c0"]
+      reason: "Single old mention with no recent corroboration."
+  - input: "No matching complaints or user demand found in KB"
+    expected:
+      score: 0.0
+      confidence: 0.2
+      evidence_ids: []
+      reason: "No evidence of demand."
