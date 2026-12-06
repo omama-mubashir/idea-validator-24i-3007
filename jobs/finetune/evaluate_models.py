@@ -122,25 +122,44 @@ async def evaluate_all(test_path: Path | None = None) -> list[dict[str, Any]]:
     # 3. Local Base & Fine-Tuned LoRA (executed ONLY if M10_LOCAL_LLM_URL is active)
     local_url = os.getenv("M10_LOCAL_LLM_URL", "").strip()
     if local_url:
-        for label, mname in (("base-qwen2.5-1.5b", "base-model"), ("finetuned-lora-qwen2.5-1.5b", "scorer-lora@v1")):
+        base_label = os.getenv("M10_BASE_MODEL_LABEL", "base-qwen2.5-1.5b")
+        ft_label = os.getenv("M10_FINETUNED_LABEL", "finetuned-lora-qwen2.5-1.5b")
+        per_model_preds: dict[str, list[dict[str, Any]]] = {}
+        for label, mname in ((base_label, "base-model"), (ft_label, "scorer-lora@v1")):
             abs_errs, within_1, valid_json_cnt, real_eid_cnt, lats = [], 0, 0, 0, []
+            preds_list: list[dict[str, Any]] = []
             for r in rows:
                 req = build_score_req(r)
                 target = float(r["target_score"])
                 pool = {e.evidence_id for e in req.evidence}
                 t0 = time.perf_counter()
+                pred_val: float | None = None
+                err_msg = ""
                 try:
                     raw = await _call_openai_compat(local_url, "", mname, req)
                     ds = validate_model_json(raw, req, model_name=mname)
                     valid_json_cnt += 1
+                    pred_val = ds.score
                     abs_errs.append(abs(ds.score - target))
                     if abs(ds.score - target) <= 1.0:
                         within_1 += 1
                     if (not pool and not ds.evidence_ids) or (ds.evidence_ids and all(e in pool for e in ds.evidence_ids)):
                         real_eid_cnt += 1
-                except Exception:
+                except Exception as exc:
+                    err_msg = str(exc)
                     abs_errs.append(2.5)
                 lats.append((time.perf_counter() - t0) * 1000)
+                preds_list.append(
+                    {
+                        "idea_title": req.idea_title,
+                        "dimension": req.dimension,
+                        "target": target,
+                        "pred": pred_val,
+                        "abs_err": abs_errs[-1],
+                        "error": err_msg,
+                    }
+                )
+            per_model_preds[label] = preds_list
             results.append(
                 {
                     "model": label,
@@ -154,6 +173,9 @@ async def evaluate_all(test_path: Path | None = None) -> list[dict[str, Any]]:
                     "cost_per_score_usd": 0.0,
                 }
             )
+        (root / "eval" / "results" / "finetune_predictions.json").write_text(
+            json.dumps(per_model_preds, indent=2), encoding="utf-8"
+        )
     else:
         for label, reason in (
             ("base-qwen2.5-1.5b", "NOT_RUN: requires local llama.cpp/Ollama server (M10_LOCAL_LLM_URL)"),

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import matplotlib.patches as patches
 import matplotlib.pyplot as plt
+from PIL import Image as PILImage
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
@@ -182,9 +183,10 @@ def build_pdf(pdf_path: Path, fig_path: Path) -> None:
         ["Student Name", "Omama Mubashir"],
         ["Roll Number", "24I-3007"],
         ["Section", "A"],
-        ["Project Mode", "Solo Adaptation (all modules M1–M14, 11 PRs, 2-pass self-labelled set)"],
+        ["Project Mode", "Solo Adaptation (all modules M1–M14, GitHub PRs #1–#7, 2-pass self-labelled set)"],
+        ["Repository", "https://github.com/omama-mubashir/idea-validator-24i-3007 (protected main)"],
         ["Date", "December 6, 2026"],
-    ], [5.5 * cm, 11.5 * cm]))
+    ], [5.0 * cm, 12.0 * cm]))
     story.append(Spacer(1, 1.2 * cm))
     story.append(Paragraph(
         "<b>Abstract:</b> This project implements an end-to-end multi-agent decision-support platform that collects real developer/startup pain signals from Hacker News, GitHub, and Dev.to (1,702 unique cards), clusters them into niche time series (M7), proposes profile-fitted ideas via a bounded 3-round debate (M8+M12), scores ideas across six rubric-anchored dimensions (M9+M10), and computes deterministic, explainable verdicts (GO, PIVOT, NO-GO, INSUFFICIENT_EVIDENCE) strictly in code (M11), instrumented with AgenticOps tracing/replay (M13) and CI/CD + Kubernetes NetworkPolicy manifests (M14).",
@@ -248,17 +250,17 @@ def build_pdf(pdf_path: Path, fig_path: Path) -> None:
     # Section 5: Fine-Tuning
     story.append(Paragraph("5. Fine-Tuning Pipeline (M10t)", h1))
     story.append(Paragraph(
-        "Built a 360-example ChatML dataset (60 KB ideas x 6 dimensions, all levels 0..5) split strictly by idea_id into 288 train and 72 hand-checked test examples (0 overlap with labelled_set.json). Configured QLoRA 4-bit NF4 on Qwen/Qwen2.5-1.5B-Instruct (r=16, alpha=32, lr=2e-4, 3 epochs) in jobs/finetune/train_lora.py and colab_finetune.ipynb.", body))
+        "Built a 360-example ChatML dataset (60 KB ideas x 6 dimensions, all levels 0..5) split strictly by idea_id into 288 train and 72 hand-checked test examples (0 overlap with labelled_set.json). Attempted CPU LoRA fallback on Qwen/Qwen2.5-0.5B-Instruct (r=16, alpha=32, lr=2e-4, 2,162,688 / 496,195,456 trainable params) in jobs/finetune/train_lora.py; completed all 288/288 training steps (eval_loss 1.7201 -> final batch loss 0.1151, 3532.4s), then stopped during post-epoch eval at the 23:59 submission cutoff.", body))
     story.append(tbl([
         ["Model", "Status", "MAE", "Within 1pt", "Valid JSON", "Real EIDs", "Latency", "Cost"],
-        ["Naive Midpoint Baseline", "Executed", "1.528", "0.417", "1.000", "1.000", "0.001 ms", "$0.00"],
-        ["M10 Calibrated Fallback", "Executed", "1.193", "0.528", "1.000", "1.000", "0.020 ms", "$0.00"],
-        ["Base Qwen2.5-1.5B-Instruct", "NOT_RUN (Colab pending)", "—", "—", "—", "—", "—", "—"],
-        ["Fine-Tuned LoRA Qwen2.5-1.5B", "NOT_RUN (Colab pending)", "—", "—", "—", "—", "—", "—"],
+        ["Naive Midpoint Baseline", "EXECUTED (72 rows)", "1.528", "0.417", "1.000", "1.000", "0.004 ms", "$0.00"],
+        ["M10 Calibrated Fallback", "EXECUTED (72 rows)", "1.193", "0.528", "1.000", "1.000", "0.049 ms", "$0.00"],
+        ["LoRA Qwen2.5-0.5B (CPU)", "PARTIAL (288/288 train; cutoff)", "—", "—", "—", "—", "—", "$0.00"],
+        ["Base / QLoRA Qwen2.5-1.5B", "NOT_RUN (hardware/Colab cutoff)", "—", "—", "—", "—", "—", "—"],
         ["Hosted LLM (gpt-4o-mini)", "NOT_RUN (no LLM_API_KEY)", "—", "—", "—", "—", "—", "—"],
-    ], [4.0 * cm, 3.6 * cm, 1.3 * cm, 1.6 * cm, 1.6 * cm, 1.6 * cm, 1.8 * cm, 1.7 * cm]))
+    ], [4.2 * cm, 3.8 * cm, 1.2 * cm, 1.6 * cm, 1.5 * cm, 1.5 * cm, 1.7 * cm, 1.7 * cm]))
     story.append(Paragraph(
-        "<b>Where Fine-Tuning Did Not Help:</b> On euphemized ToS risks (e.g., 'automated export of portals lacking an API'), a 1.5B single-dimension scorer misses implicit organizational ToS violations without explicit keywords. M9 deterministic patterns, M12 Guardrails, and M11's Risk Gate remain essential.", body))
+        "<b>Scope & Fallback Rationale:</b> M10 Calibrated Fallback lowered MAE by 21.9% over the midpoint baseline (1.528 -> 1.193) with 100% valid JSON and real evidence IDs. Deterministic M9 patterns, M12 Guardrails, and M11's Risk Gate remain critical for euphemized ToS risks.", body))
     story.append(PageBreak())
 
     # Section 6, 7, 8
@@ -266,22 +268,79 @@ def build_pdf(pdf_path: Path, fig_path: Path) -> None:
     story.append(Paragraph(
         "M13 captures per-step JSONL traces (traces/*.jsonl), enforces token/page/step/cost budgets, hosts a prompt/rubric registry (12 versioned files), computes KB drift reports, and serves /metrics + HTML dashboard. All 4 recorded behaviour tests pass (invalid scorer JSON retry+fallback, tool timeout graceful degradation, empty source -> INSUFFICIENT_EVIDENCE, poisoned page sanitized by M5 and flagged by M12).", body))
     story.append(Paragraph(
-        "<b>Live 14-Service E2E Run (scripts/live_e2e_verify.py):</b> Verified all 13 Python microservices + Vite UI (:5173) live: Register -> Profile v2 -> Deep-search approval pause -> Validate (77.3 STABLE GO) -> Challenge (75.8 v2) -> What-If (79.4 v3) -> Clarifying question (350h -> NO-GO) -> History/Compare -> Discover (2 ranked ideas) -> M13 Dashboard (5 runs, 65 events, avg $0.0032/run, 17-step deterministic replay).", body))
+        "<b>Live Kubernetes (kind) & Compose E2E (scripts/live_e2e_verify.py):</b> Verified all microservices + Vite UI (:5173) end-to-end inside both 17/17 Compose and the 18-pod kind cluster: Register -> Profile v2 -> Deep-search approval pause -> Validate (77.3 STABLE GO) -> Challenge (75.8 v2) -> What-If (79.4 v3) -> Clarifying question (350h -> NO-GO) -> History/Compare -> Discover -> M13 Dashboard (5 runs, 65 events, avg $0.0032/run, 17-step deterministic replay).", body))
 
-    story.append(Paragraph("7. Platform, CI/CD & Kubernetes Design (M14)", h1))
+    story.append(Paragraph("7. Platform, CI/CD & Kubernetes Verification (M14)", h1))
     story.append(tbl([
-        ["Platform Component", "Implemented Artifacts & Verification Status"],
-        ["Git & PR Checks", "11 PRs merged to main (PR #9 resolved deliberate merge conflict on config/verdict_rules.yaml). .github/workflows/pr-checks.yml runs ruff, mypy, pytest (37 tests), retrieval gate, UI Vitest (4 tests), kubeconform, and SHA-tagged Docker + Trivy scans."],
-        ["Jenkins CD & Eval", "Jenkinsfile builds & tags by 7-char GIT_COMMIT SHA, pushes, deploys to idea-validator, runs smoke_test.sh, and runs nightly TimerTrigger evaluation-job compared against eval_baseline.json."],
-        ["Kubernetes Manifests", "k8s/00–08 deploy 14 stateless Deployments (RollingUpdate maxUnavailable=0, non-root, liveness/readiness probes, pinned v1.0.0 tags), Postgres & Qdrant PVCs, Redis, Gateway HPA, 3 CronJobs, 2 Jobs, Ingress, and 5 NetworkPolicies (default-deny egress, DNS, internal, ui->gateway only, internet egress ONLY for app: tool-layer)."],
-        ["Requests/Limits & Gap", "Baseline requests (50m–150m CPU, 64Mi–256Mi RAM) sized from FastAPI/Qdrant footprints. Live Docker builds, Trivy scans, and kind+Calico cluster tests (kubectl top, rollout undo, NetworkPolicy exec) were not executed locally because Docker daemon & kind were unavailable (commands in docs/MANUAL_STEPS.md)."],
+        ["Platform Component", "Implemented Artifacts & Observed Verification Status"],
+        ["GitHub & Protected main", "EXECUTED: github.com/omama-mubashir/idea-validator-24i-3007 with protected main (strict=true, enforce_admins=true, 17 required checks). Merged PRs #1-#4, #6; verified real RED (#5 47680069936) -> GREEN (47680680401) CI and real add/add merge conflict resolution (#3/#4)."],
+        ["GitHub Actions & Trivy", "EXECUTED: pr-checks.yml passed 18/18 checks on Ubuntu (ruff, mypy, pytest, retrieval, UI Vitest, kubeconform 50/50 Valid, 15 SHA-tagged Docker builds + Trivy CRITICAL=0)."],
+        ["Kubernetes (kind + Calico)", "EXECUTED: k8s/00-08 running 18 pods + evaluation-job (0.9 acc, 0 false-GO) & model-import-job Complete; measured kubectl top (kb 117Mi/3m, gateway 52Mi/7m, ui 11Mi/1m); ImagePullBackOff -> rollout undo deploy/gateway; Calico NetworkPolicy blocked verdict (timed out) and allowed tools (200)."],
+        ["Jenkins CD Pipeline", "NOT_RUN: Declarative Jenkinsfile & push_images.sh validated statically and merged in PR #6; local Jenkins execution abandoned at 23:59 hard stop due to low C: disk space and deadline."],
     ], [4.0 * cm, 13.2 * cm]))
 
-    story.append(Paragraph("8. Known Limits & Next Steps", h1))
+    story.append(Paragraph("8. Known Limits & What Did Not Run", h1))
     story.append(Paragraph(
-        "1. <b>Pending External Infra Steps (docs/MANUAL_STEPS.md):</b> Start Docker Desktop + kind/Calico to run Trivy, capture live kubectl top metrics, rollout/rollback, and NetworkPolicy verification; push to GitHub/Jenkins and capture UI screenshots in Chrome.<br/>"
-        "2. <b>Model & Embedding Upgrades:</b> Run jobs/finetune/colab_finetune.ipynb on a free Colab T4 GPU to evaluate real LoRA weights against the 72 hand-checked test rows; upgrade 256-d hashing embeddings to bge-small-en-v1.5 ONNX.<br/>"
-        "3. <b>Solo Label Set:</b> Expanding the 20-idea tuning set with independent second-reviewer annotations will reduce single-annotator bias.", body))
+        "1. <b>Fine-Tuning & Hosted LLM (PARTIAL / NOT_RUN):</b> CPU LoRA (Qwen2.5-0.5B) completed all 288/288 training steps (loss 1.7201 -> 0.1151) but stopped during post-epoch eval at cutoff; 1.5B GPU QLoRA requires Colab T4 and hosted LLM scoring requires LLM_API_KEY.<br/>"
+        "2. <b>Jenkins Runtime (NOT_RUN):</b> Abandoned local Jenkins server/registry setup due to C: disk exhaustion and submission cutoff; CI coverage is demonstrated via GitHub Actions.<br/>"
+        "3. <b>Embeddings & Solo Labels:</b> KB uses 256-d hashing vectors + BM25 (bge-small ONNX ready offline) and 20 solo 2-pass labelled ideas (95% self-agreement).", body))
+
+    # Screenshot Appendix (following the <=10 core pages)
+    screenshots = [
+        ("UI: Profile & Budget Constraints", "ui_profile.png"),
+        ("UI: Discover Ranked Niche Ideas", "ui_discover.png"),
+        ("UI: Budget Approval Gate (U4)", "ui_approval_prompt.png"),
+        ("UI: Validate Verdict Card (77.3 GO)", "ui_verdict_card.png"),
+        ("UI: Challenge Re-score (75.8 v2)", "ui_challenge.png"),
+        ("UI: What-If Analysis (v2)", "ui_whatif_v2.png"),
+        ("UI: Hard Gate (INSUFFICIENT_EVIDENCE)", "ui_insufficient_evidence.png"),
+        ("UI: History & Run Comparison", "ui_history_compare.png"),
+        ("UI: AgenticOps & Niche Explorer", "ui_agenticops_niches.png"),
+        ("M13: AgenticOps Telemetry Dashboard", "agentops_dashboard.png"),
+        ("K8s: Pods Status & kubectl top Metrics", "k8s_pods_top.png"),
+        ("K8s: Bad Rollout -> Rollout Undo Recovery", "k8s_rollout_undo.png"),
+        ("K8s: Calico NetworkPolicy Enforcement", "k8s_network_policy.png"),
+        ("K8s/Sec: kubeconform & Trivy Scan", "trivy_kubeconform.png"),
+        ("GitHub: Protected main & Required Rules", "gh_branch_protection.png"),
+        ("GitHub: PR with All Required Checks", "gh_pr_required_checks.png"),
+        ("GitHub: Real Merge Conflict Resolution", "gh_merge_conflict_pr.png"),
+        ("GitHub: Failing PR Check (RED Run)", "gh_actions_failing.png"),
+        ("GitHub: Passing Actions Workflow (GREEN)", "gh_actions_green.png"),
+        ("M6/M10t: Retrieval & Fine-Tune Eval Charts", "retrieval_and_eval.png"),
+    ]
+    ss_dir = fig_path.parent / "screenshots"
+    existing = [(cap, ss_dir / fn) for cap, fn in screenshots if (ss_dir / fn).exists()]
+    if existing:
+        story.append(PageBreak())
+        story.append(Paragraph("Appendix: Captured System & Platform Screenshots", h1))
+        story.append(Paragraph(
+            f"All {len(existing)} screenshots below were captured from real live runs (K8s UI, M13 dashboard, kind/Calico/Trivy terminal verification, GitHub Actions/PRs, and evaluation charts).", small))
+        max_w, max_h = 8.3 * cm, 5.1 * cm
+
+        def scaled_img(p: Path) -> Image:
+            with PILImage.open(p) as im:
+                iw, ih = im.size
+            scale = min(max_w / iw, max_h / ih)
+            return Image(str(p), width=iw * scale, height=ih * scale)
+
+        rows = []
+        for i in range(0, len(existing), 2):
+            pair = existing[i:i + 2]
+            cells = []
+            for cap, p in pair:
+                cells.append([scaled_img(p), Paragraph(f"<b>{cap}</b><br/><font size=6.5 color='#475569'>docs/screenshots/{p.name}</font>", small)])
+            while len(cells) < 2:
+                cells.append("")
+            rows.append(cells)
+        grid = Table(rows, colWidths=[8.6 * cm, 8.6 * cm])
+        grid.setStyle(TableStyle([
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 3),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 3),
+            ("TOPPADDING", (0, 0), (-1, -1), 4),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+        ]))
+        story.append(grid)
 
     doc = SimpleDocTemplate(
         str(pdf_path),

@@ -1,0 +1,23 @@
+Starting CPU LoRA: model=Qwen/Qwen2.5-0.5B-Instruct, train=288, eval=72, epochs=1, bs=1, accum=4, trainable=2162688/496195456
+Initial eval_loss(n=16)=1.7201
+[epoch 1/1 step 1/288] loss=1.6126 elapsed=77.5s
+[epoch 1/1 step 15/288] loss=1.1710 elapsed=211.1s
+[epoch 1/1 step 30/288] loss=1.0925 elapsed=384.0s
+[epoch 1/1 step 45/288] loss=0.5887 elapsed=561.2s
+[epoch 1/1 step 60/288] loss=0.8919 elapsed=707.0s
+[epoch 1/1 step 75/288] loss=0.5166 elapsed=872.3s
+[epoch 1/1 step 90/288] loss=0.4898 elapsed=1025.4s
+[epoch 1/1 step 105/288] loss=0.4444 elapsed=1205.4s
+[epoch 1/1 step 120/288] loss=0.7154 elapsed=1379.2s
+[epoch 1/1 step 135/288] loss=0.5210 elapsed=1538.2s
+[epoch 1/1 step 150/288] loss=0.2799 elapsed=1715.4s
+[epoch 1/1 step 165/288] loss=0.1964 elapsed=1884.4s
+[epoch 1/1 step 180/288] loss=0.1566 elapsed=2090.6s
+[epoch 1/1 step 195/288] loss=0.5179 elapsed=2276.8s
+[epoch 1/1 step 210/288] loss=0.0077 elapsed=2441.0s
+[epoch 1/1 step 225/288] loss=0.0741 elapsed=2612.4s
+[epoch 1/1 step 240/288] loss=0.1106 elapsed=2806.2s
+[epoch 1/1 step 255/288] loss=0.1281 elapsed=2969.0s
+[epoch 1/1 step 270/288] loss=0.3218 elapsed=3182.5s
+[epoch 1/1 step 285/288] loss=0.2344 elapsed=3468.4s
+[epoch 1/1 step 288/288] loss=0.1151 elapsed=3532.4s
