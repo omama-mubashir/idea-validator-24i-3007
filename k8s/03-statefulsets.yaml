@@ -36,11 +36,11 @@ spec:
                 name: idea-validator-secrets
           resources:
             requests:
-              cpu: 100m
-              memory: 256Mi
+              cpu: 50m
+              memory: 96Mi
             limits:
-              cpu: 500m
-              memory: 512Mi
+              cpu: 400m
+              memory: 384Mi
           volumeMounts:
             - name: pg-data
               mountPath: /var/lib/postgresql/data
@@ -88,11 +88,11 @@ spec:
             - containerPort: 6333
           resources:
             requests:
-              cpu: 100m
-              memory: 192Mi
+              cpu: 50m
+              memory: 64Mi
             limits:
-              cpu: 500m
-              memory: 512Mi
+              cpu: 400m
+              memory: 384Mi
           volumeMounts:
             - name: qdrant-data
               mountPath: /qdrant/storage
@@ -139,8 +139,8 @@ spec:
             - containerPort: 6379
           resources:
             requests:
-              cpu: 50m
-              memory: 64Mi
+              cpu: 25m
+              memory: 32Mi
             limits:
-              cpu: 200m
-              memory: 128Mi
+              cpu: 150m
+              memory: 96Mi

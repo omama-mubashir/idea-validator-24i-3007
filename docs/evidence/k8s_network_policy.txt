@@ -1,0 +1,4 @@
+=== Testing NetworkPolicy: non-M5 pod (verdict) MUST fail external egress ===
+BLOCKED as expected: <urlopen error timed out>
+=== Testing NetworkPolicy: M5 pod (tools) MUST succeed external egress ===
+ALLOWED as expected, status: 200

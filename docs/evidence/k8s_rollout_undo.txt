@@ -1,0 +1,41 @@
+=== 1. GOOD ROLLING UPDATE (maxUnavailable: 0, maxSurge: 1) ===
+deployment.apps/gateway env updated
+Waiting for deployment spec update to be observed...
+Waiting for deployment "gateway" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+deployment "gateway" successfully rolled out
+NAME                       READY   STATUS        RESTARTS   AGE
+gateway-6f9977f779-d5cbw   1/1     Terminating   0          86s
+gateway-858f5c958-mrxg8    1/1     Running       0          11s
+
+=== 2. DELIBERATE BAD IMAGE ROLLOUT (blocked by Readiness/Pull; old pod kept healthy) ===
+deployment.apps/gateway image updated
+NAME                       READY   STATUS             RESTARTS   AGE
+gateway-5d994b45cb-hnj8d   0/1     ImagePullBackOff   0          22s
+gateway-858f5c958-mrxg8    1/1     Running            0          33s
+Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+kubectl : error: timed out waiting for the condition
+At line:16 char:10
++ $out += (kubectl rollout status deploy/gateway -n idea-validator --ti ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: timed ou...r the condition:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+=== 3. ROLLOUT UNDO & RECOVERY ===
+kubectl : Warning: resource deployments/gateway was previously managed with 'kubectl apply'. Rolling back will not 
+update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 
+'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+At line:19 char:10
++ $out += (kubectl rollout undo deploy/gateway -n idea-validator 2>&1)
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: resour...n file instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+deployment.apps/gateway rolled back
+Waiting for deployment spec update to be observed...
+Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+deployment "gateway" successfully rolled out
+NAME                      READY   STATUS    RESTARTS   AGE
+gateway-858f5c958-mrxg8   1/1     Running   0          66s
