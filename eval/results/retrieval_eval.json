@@ -1,0 +1,186 @@
+{
+  "total_cards": 1702,
+  "total_queries": 22,
+  "recall_at_5": 1.0,
+  "recall_at_10": 1.0,
+  "mrr_at_10": 0.9773,
+  "avg_latency_ms": 14.92,
+  "per_query": [
+    {
+      "id": "q01",
+      "query": "TriageLab disposable kubernetes sandbox",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 35.63,
+      "top_hit": "Show HN: TriageLab \u2013 reproduce bugs in a disposable Kubernetes sandbox"
+    },
+    {
+      "id": "q02",
+      "query": "Seqora desktop database workbench postgres sqlite",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 32.14,
+      "top_hit": "Show HN: Seqora \u2013 Desktop DB Workbench for PostgreSQL, MySQL and SQLite"
+    },
+    {
+      "id": "q03",
+      "query": "TurnShift google calendar for teams",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 33.31,
+      "top_hit": "Show HN: TurnShift \u2013 Google Calendar for Teams"
+    },
+    {
+      "id": "q04",
+      "query": "Weavon rust pandoc faster converter",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 31.29,
+      "top_hit": "Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX"
+    },
+    {
+      "id": "q05",
+      "query": "hoppscotch open source api testing client",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 7.32,
+      "top_hit": "hoppscotch/hoppscotch"
+    },
+    {
+      "id": "q06",
+      "query": "trivy container vulnerability scanner",
+      "found_rank": 2,
+      "hit_at_5": true,
+      "latency_ms": 2.65,
+      "top_hit": "projectdiscovery/nuclei"
+    },
+    {
+      "id": "q07",
+      "query": "AnkiDroid spaced repetition flashcards android",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 7.73,
+      "top_hit": "ankidroid/Anki-Android"
+    },
+    {
+      "id": "q08",
+      "query": "ActivityWatch privacy time tracker",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 6.44,
+      "top_hit": "ActivityWatch/activitywatch"
+    },
+    {
+      "id": "q09",
+      "query": "APIC offline photo editor lightroom alternative",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 8.9,
+      "top_hit": "APIC v2: A Free Offline Photoshop & Lightroom Alternative with 16-bit ICC Color, RAW, GPU Acceleration and a Privacy Ins"
+    },
+    {
+      "id": "q10",
+      "query": "free pdf tool runs in browser",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 9.87,
+      "top_hit": "I Built a Free PDF Tool That Runs 100% in Your Browser \u2014 Here's What I Learned"
+    },
+    {
+      "id": "q11",
+      "query": "freelancer quotes invoices locked software",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 2.03,
+      "top_hit": "Freelancers send quotes before invoices \u2014 why is that locked inside a subscription? I built a free one that runs in your"
+    },
+    {
+      "id": "q12",
+      "query": "Factur-X typescript python invoice",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 8.63,
+      "top_hit": "Producing Factur-X from a TypeScript app with a Python microservice"
+    },
+    {
+      "id": "q13",
+      "query": "OpenHands autonomous coding agent",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 8.25,
+      "top_hit": "OpenHands/OpenHands"
+    },
+    {
+      "id": "q14",
+      "query": "Ibex C++ engine for Polars",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 17.88,
+      "top_hit": "Show HN: Ibex a C++ engine for Polars and standalone DSL"
+    },
+    {
+      "id": "q15",
+      "query": "D20 Bench LLM benchmark game master",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 16.43,
+      "top_hit": "Show HN: D20 Bench \u2013 Code-Graded Benchmark for LLMs as 5E Game Masters"
+    },
+    {
+      "id": "q16",
+      "query": "study pen and paper AI tutor grader",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 9.13,
+      "top_hit": "Show HN: Study with a pen and paper, using AI as a tutor and grader"
+    },
+    {
+      "id": "q17",
+      "query": "client-side OpenAPI validator line error",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 17.33,
+      "top_hit": "Show HN: A client-side OpenAPI validator that shows the line of each error"
+    },
+    {
+      "id": "q18",
+      "query": "OpenTubeX privacy focused video app",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 8.89,
+      "top_hit": "OpenTubeX is an open-source, highly customizable, privacy-focused YouTube client"
+    },
+    {
+      "id": "q19",
+      "query": "RAG vs MCP agent architecture",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 18.34,
+      "top_hit": "RAG vs. MCP: Which One Should Your Agent Use"
+    },
+    {
+      "id": "q20",
+      "query": "multiline cursor code block markdown editing",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 18.65,
+      "top_hit": "Show HN: Multiline Cursor Code Block Editing in Markdown with EtherPK"
+    },
+    {
+      "id": "q21",
+      "query": "puppeteer headless chrome browser automation",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 8.51,
+      "top_hit": "puppeteer/puppeteer"
+    },
+    {
+      "id": "q22",
+      "query": "post-quantum secure boot ESP32 Pico",
+      "found_rank": 1,
+      "hit_at_5": true,
+      "latency_ms": 18.79,
+      "top_hit": "Show HN: Post-quantum secure boot for the ESP32 and Pico 2"
+    }
+  ]
+}
