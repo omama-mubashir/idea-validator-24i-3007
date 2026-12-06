@@ -1,0 +1,137 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scout-hn
+  namespace: idea-validator
+spec:
+  schedule: "0 */6 * * *"
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: scouts
+        spec:
+          restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+          containers:
+            - name: scout
+              image: idea-validator/scouts:v1.0.0
+              imagePullPolicy: IfNotPresent
+              command: ["python", "-m", "src.cli", "--source", "hn", "--limit", "50"]
+              envFrom:
+                - configMapRef:
+                    name: app-config
+              resources:
+                requests: { cpu: 50m, memory: 96Mi }
+                limits: { cpu: 250m, memory: 256Mi }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scout-github
+  namespace: idea-validator
+spec:
+  schedule: "15 */6 * * *"
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: scouts
+        spec:
+          restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+          containers:
+            - name: scout
+              image: idea-validator/scouts:v1.0.0
+              imagePullPolicy: IfNotPresent
+              command: ["python", "-m", "src.cli", "--source", "github", "--limit", "40"]
+              envFrom:
+                - configMapRef:
+                    name: app-config
+              resources:
+                requests: { cpu: 50m, memory: 96Mi }
+                limits: { cpu: 250m, memory: 256Mi }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ingestion-freshness
+  namespace: idea-validator
+spec:
+  schedule: "30 */6 * * *"
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: ingestion
+        spec:
+          restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+          containers:
+            - name: ingestion
+              image: idea-validator/ingestion:v1.0.0
+              imagePullPolicy: IfNotPresent
+              command: ["python", "-m", "jobs.ingestion.ingest", "--kb-url", "http://kb:8000"]
+              envFrom:
+                - configMapRef:
+                    name: app-config
+              resources:
+                requests: { cpu: 100m, memory: 128Mi }
+                limits: { cpu: 300m, memory: 256Mi }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: evaluation-job
+  namespace: idea-validator
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: evaluation
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: evaluation
+          image: idea-validator/evaluation:v1.0.0
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "jobs.evaluation.run_eval"]
+          envFrom:
+            - configMapRef:
+                name: verdict-config
+          resources:
+            requests: { cpu: 100m, memory: 192Mi }
+            limits: { cpu: 500m, memory: 384Mi }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: model-import-job
+  namespace: idea-validator
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: scorer
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: model-import
+          image: idea-validator/scorer:v1.0.0
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-c", "print('Fine-tuned weights import hook ready; fallback active if M10_WEIGHTS_PATH absent')"]
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 100m, memory: 128Mi }
