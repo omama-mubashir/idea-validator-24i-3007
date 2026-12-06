@@ -3,6 +3,8 @@ name: pr-checks
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [fix/ci-and-mypy]
 
 jobs:
   lint-type-test:
@@ -44,10 +46,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate Kubernetes manifests with kubeconform
-        uses: yoke2/kubeconform-action@v1.0.0
-        with:
-          files: k8s/
-          strict: true
+        run: |
+          curl -sL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          sudo mv kubeconform /usr/local/bin/
+          kubeconform -strict -summary k8s/
 
   docker-build-and-scan:
     runs-on: ubuntu-latest
@@ -75,8 +77,6 @@ jobs:
         run: |
           docker build -t idea-validator/${{ matrix.service }}:${{ github.sha }} -f services/${{ matrix.service }}/Dockerfile .
       - name: Scan image with Trivy (fail on CRITICAL)
-        uses: aquasecurity/trivy-action@0.24.0
-        with:
-          image-ref: "idea-validator/${{ matrix.service }}:${{ github.sha }}"
-          exit-code: "1"
-          severity: "CRITICAL"
+        run: |
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+          trivy image --severity CRITICAL --exit-code 1 idea-validator/${{ matrix.service }}:${{ github.sha }}

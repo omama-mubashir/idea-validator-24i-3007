@@ -67,7 +67,9 @@ class CacheRepository:
         if self._client:
             try:
                 raw = self._client.get(key)
-                return dict(json.loads(raw)) if raw else None
+                if not isinstance(raw, (str, bytes, bytearray)):
+                    return None
+                return dict(json.loads(raw))
             except Exception:
                 pass
         entry = self._mem.get(key)
