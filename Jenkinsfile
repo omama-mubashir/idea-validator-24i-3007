@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    parameters {
+        booleanParam(name: 'RUN_EVAL', defaultValue: false, description: 'Trigger M13 Eval Gate manually (also runs via nightly TimerTrigger)')
+    }
+
     triggers {
         pollSCM('H/2 * * * *')
         cron('H 2 * * *')
@@ -23,7 +27,7 @@ pipeline {
             steps {
                 sh '''
                   for svc in gateway ui profile orchestrator tools scouts kb analyst ideation validators scorer verdict critic agentops; do
-                    docker build -t ${REGISTRY}/${svc}:${TAG} -f services/${svc}/Dockerfile .
+                    docker build --network=host -t ${REGISTRY}/${svc}:${TAG} -f services/${svc}/Dockerfile .
                   done
                 '''
             }
@@ -59,7 +63,10 @@ pipeline {
 
         stage('Eval') {
             when {
-                triggeredBy 'TimerTrigger'
+                anyOf {
+                    triggeredBy 'TimerTrigger'
+                    expression { return params.RUN_EVAL == true }
+                }
             }
             steps {
                 withKubeConfig([credentialsId: 'k8s-kubeconfig']) {
@@ -76,7 +83,10 @@ pipeline {
 
     post {
         failure {
-            echo 'Pipeline failed, nothing promoted. Use: kubectl rollout undo deployment/gateway -n idea-validator'
+            echo 'Pipeline failed, nothing promoted. Rolling back deployment/gateway in idea-validator...'
+            withKubeConfig([credentialsId: 'k8s-kubeconfig']) {
+                sh 'kubectl rollout undo deployment/gateway -n ${NAMESPACE} || true'
+            }
         }
     }
 }
